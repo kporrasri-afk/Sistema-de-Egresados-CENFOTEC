@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de inicio | CENFOTEC Alumni</title>
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <link rel="stylesheet" href="../../assets/css/app-shell.css">
+    <link rel="stylesheet" href="CSS/inicio-hub.css">
+</head>
+<body style="--module-accent: var(--accent-violet)">
+
+  <header class="site-header app-header">
+    <div class="logo">
+      <a href="index.html"><img src="../../assets/img/logo-cenfotec-alumni.png" alt="CENFOTEC Alumni"></a>
+    </div>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <ul>
+        <li data-role="registro,bienestar,egresado"><a href="index.html" class="active"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Inicio</span></a></li>
+        <li data-role="egresado"><a href="../../Perfil de Egresado/pddw-3-perfil-egresado.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span>Mi perfil</span></a></li>
+        <li data-role="registro"><a href="../../Gestión de Egresados/pddw-4-gestion-egresados.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span>Egresados</span></a></li>
+        <li data-role="registro"><a href="../../Gestión de Títulos/pddw-5-gestion-titulos.html"><svg viewBox="0 0 24 24"><path d="M8 4h8a2 2 0 0 1 2 2v13l-3-2-3 2-3-2-3 2V6a2 2 0 0 1 2-2Z"/><path d="M9 9h6M9 12h6"/></svg><span>Títulos</span></a></li>
+        <li data-role="registro"><a href="../../Gestión de Carreras/pddw-6-gestion-carreras.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-2 5-5 2 2-5 5-2Z"/></svg><span>Carreras</span></a></li>
+        <li data-role="registro"><a href="../../Gestión de Escuelas/pddw-7-gestion-escuelas.html"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/><path d="M9 12h.01M15 12h.01M9 8h.01M15 8h.01"/></svg><span>Escuelas</span></a></li>
+        <li data-role="bienestar,egresado"><a href="../../Gestión de Actividades/pddw-8-gestion-actividades.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Actividades</span></a></li>
+        <li data-role="bienestar,egresado"><a href="../../Gestión Comunidades/pddw-9-gestion-comunidades.html"><svg viewBox="0 0 24 24"><path d="M17 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 5 18.5V20"/><circle cx="9.5" cy="8.5" r="3.5"/><path d="M19 20v-1.5a3.5 3.5 0 0 0-2.5-3.36"/><path d="M14 5.13a3.5 3.5 0 0 1 0 6.74"/></svg><span>Comunidades</span></a></li>
+        <li data-role="bienestar,egresado"><a href="../../Gestión de Mentorías/pddw-10-gestion-mentorias.html"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4V4z"/></svg><span>Mentorías</span></a></li>
+        <li data-role="bienestar,egresado"><a href="../../Gestión de Oportunidades Laborales/pddw-11-oportunidades-laborales.html"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg><span>Oportunidades</span></a></li>
+        <li data-role="bienestar,egresado"><a href="../../Gestión Comunicados/pddw-12-gestion-comunicados.html"><svg viewBox="0 0 24 24"><path d="M3 10v4h3l6 4V6l-6 4H3z"/><path d="M14 9a3 3 0 0 1 0 6"/></svg><span>Comunicados</span></a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="user-chip">
+        <span class="user-avatar" id="header-avatar">--</span>
+        <div class="user-chip-text">
+          <span class="user-name" id="header-nombre">Cargando…</span>
+          <span class="user-role" id="header-rol">…</span>
+        </div>
+      </div>
+      <button type="button" id="btn-cerrar-sesion" class="btn btn-outline">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="module-hero module-hero--photo" style="--hero-bg:url('../../assets/img/hero-inicio-egresado.png'); --module-accent: var(--accent-violet)">
+      <div class="module-hero-inner">
+        <p class="eyebrow">Bienvenido de nuevo</p>
+        <h1>Hola, <span id="saludo-nombre" class="highlight-alt">…</span></h1>
+        <p>Bienvenido a tu comunidad de egresados CENFOTEC. Explorá oportunidades, participá en actividades y seguí creciendo profesionalmente.</p>
+      </div>
+    </section>
+
+    <section class="value-props" aria-label="Resumen de tu cuenta">
+      <article class="value-card value-card--teal value-card--hoverable">
+        <img src="../../assets/img/red-contactos.png" alt="" class="value-icon" aria-hidden="true">
+        <h3 id="stat-titulos">0 títulos</h3>
+        <p>Registrados en tu perfil académico.</p>
+      </article>
+
+      <article class="value-card value-card--purple value-card--hoverable">
+        <img src="../../assets/img/actividades-logo.png" alt="" class="value-icon" aria-hidden="true">
+        <h3 id="stat-actividades">0 actividades</h3>
+        <p>Próximas a las que podés inscribirte.</p>
+      </article>
+
+      <article class="value-card value-card--blue value-card--hoverable">
+        <img src="../../assets/img/comunidades-logo.png" alt="" class="value-icon" aria-hidden="true">
+        <h3 id="stat-comunidades">0 comunidades</h3>
+        <p>Activas según tu área profesional.</p>
+      </article>
+
+      <article class="value-card value-card--pink value-card--hoverable">
+        <img src="../../assets/img/mentorias-logo.png" alt="" class="value-icon" aria-hidden="true">
+        <h3 id="stat-mentorias">0 mentorías</h3>
+        <p>En curso o pendientes de confirmar.</p>
+      </article>
+
+      <article class="value-card value-card--teal value-card--hoverable">
+        <img src="../../assets/img/oportunidades-logo.png" alt="" class="value-icon" aria-hidden="true">
+        <h3 id="stat-oportunidades">0 oportunidades</h3>
+        <p>Laborales publicadas esta semana.</p>
+      </article>
+
+      <article class="value-card value-card--purple value-card--hoverable">
+        <img src="../../assets/img/noticias-logo.png" alt="" class="value-icon" aria-hidden="true">
+        <h3 id="stat-comunicados">0 comunicados</h3>
+        <p>Nuevos desde tu última visita.</p>
+      </article>
+    </section>
+
+    <section class="hub-section" id="modulos">
+      <div class="hub-heading">
+        <p class="eyebrow">Tu acceso rápido</p>
+        <h2>Todo el sistema, organizado por rol</h2>
+        <p>Cada bloque agrupa los módulos que le corresponden a un rol del sistema (RF-01). Entrá directo al que necesitás.</p>
+      </div>
+
+      <div class="role-group" data-role="registro">
+        <div class="role-group-head">
+          <span class="role-group-icon" style="background:var(--accent-violet)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/><path d="M9 12h.01M15 12h.01M9 8h.01M15 8h.01"/></svg></span>
+          <div>
+            <h3>Registro académico</h3>
+            <p>Administración de egresados, títulos, carreras y escuelas.</p>
+          </div>
+        </div>
+        <div class="module-link-grid">
+          <a class="module-link-card" href="../../Gestión de Egresados/pddw-4-gestion-egresados.html">
+            <span class="icon-circle" style="background:var(--accent-blue)" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span>
+            <h4>Gestión de egresados</h4>
+            <p>Registro manual e importación masiva por CSV.</p>
+            <span class="go">Entrar →</span>
+          </a>
+          <a class="module-link-card" href="../../Gestión de Títulos/pddw-5-gestion-titulos.html">
+            <span class="icon-circle" style="background:var(--primary-blue)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8a2 2 0 0 1 2 2v13l-3-2-3 2-3-2-3 2V6a2 2 0 0 1 2-2Z"/><path d="M9 9h6M9 12h6"/></svg></span>
+            <h4>Gestión de títulos</h4>
+            <p>Técnicos, bachilleratos y maestrías por egresado.</p>
+            <span class="go">Entrar →</span>
+          </a>
+          <a class="module-link-card" href="../../Gestión de Carreras/pddw-6-gestion-carreras.html">
+            <span class="icon-circle" style="background:var(--accent-purple)" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-2 5-5 2 2-5 5-2Z"/></svg></span>
+            <h4>Gestión de carreras</h4>
+            <p>Alta, edición y consulta de carreras académicas.</p>
+            <span class="go">Entrar →</span>
+          </a>
+          <a class="module-link-card" href="../../Gestión de Escuelas/pddw-7-gestion-escuelas.html">
+            <span class="icon-circle" style="background:var(--accent-violet)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/><path d="M9 12h.01M15 12h.01M9 8h.01M15 8h.01"/></svg></span>
+            <h4>Gestión de escuelas</h4>
+            <p>Escuelas académicas y las carreras que agrupan.</p>
+            <span class="go">Entrar →</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="role-group" data-role="bienestar">
+        <div class="role-group-head">
+          <span class="role-group-icon" style="background:var(--accent-teal)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 5 18.5V20"/><circle cx="9.5" cy="8.5" r="3.5"/><path d="M19 20v-1.5a3.5 3.5 0 0 0-2.5-3.36"/><path d="M14 5.13a3.5 3.5 0 0 1 0 6.74"/></svg></span>
+          <div>
+            <h3>Bienestar Estudiantil</h3>
+            <p>Actividades, comunidades, mentorías, empleabilidad y comunicados.</p>
+          </div>
+        </div>
+        <div class="module-link-grid">
+          <a class="module-link-card" href="../../Gestión de Actividades/pddw-8-gestion-actividades.html">
+            <span class="icon-circle" style="background:var(--accent-teal)" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+            <h4>Gestión de actividades</h4>
+            <p>Catálogo, propuestas y participación institucional.</p>
+            <span class="go">Entrar →</span>
+          </a>
+          <a class="module-link-card" href="../../Gestión Comunidades/pddw-9-gestion-comunidades.html">
+            <span class="icon-circle" style="background:var(--accent-blue)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 5 18.5V20"/><circle cx="9.5" cy="8.5" r="3.5"/><path d="M19 20v-1.5a3.5 3.5 0 0 0-2.5-3.36"/><path d="M14 5.13a3.5 3.5 0 0 1 0 6.74"/></svg></span>
+            <h4>Gestión de comunidades</h4>
+            <p>Comunidades profesionales activas por área.</p>
+            <span class="go">Entrar →</span>
+          </a>
+          <a class="module-link-card" href="../../Gestión de Mentorías/pddw-10-gestion-mentorias.html">
+            <span class="icon-circle" style="background:var(--accent-purple)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4V4z"/></svg></span>
+            <h4>Gestión de mentorías</h4>
+            <p>Solicitudes, asignaciones y seguimiento.</p>
+            <span class="go">Entrar →</span>
+          </a>
+          <a class="module-link-card" href="../../Gestión de Oportunidades Laborales/pddw-11-oportunidades-laborales.html">
+            <span class="icon-circle" style="background:var(--accent-teal)" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span>
+            <h4>Oportunidades laborales</h4>
+            <p>Publicación y búsqueda de vacantes.</p>
+            <span class="go">Entrar →</span>
+          </a>
+          <a class="module-link-card" href="../../Gestión Comunicados/pddw-12-gestion-comunicados.html">
+            <span class="icon-circle" style="background:var(--accent-pink)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10v4h3l6 4V6l-6 4H3z"/><path d="M14 9a3 3 0 0 1 0 6"/></svg></span>
+            <h4>Gestión de comunicados</h4>
+            <p>Redacción y publicación de comunicados oficiales.</p>
+            <span class="go">Entrar →</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="egresado-dashboard" data-role="egresado">
+        <div class="dashboard-panel">
+          <div class="panel-head"><h3>Accesos rápidos</h3></div>
+          <div class="quick-link-grid">
+            <a class="quick-link-card" href="../../Gestión de Actividades/pddw-8-gestion-actividades.html">
+              <span class="icon-circle" style="background:var(--accent-teal)" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+              <span>Actividades</span>
+            </a>
+            <a class="quick-link-card" href="../../Gestión Comunidades/pddw-9-gestion-comunidades.html">
+              <span class="icon-circle" style="background:var(--accent-blue)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 5 18.5V20"/><circle cx="9.5" cy="8.5" r="3.5"/><path d="M19 20v-1.5a3.5 3.5 0 0 0-2.5-3.36"/><path d="M14 5.13a3.5 3.5 0 0 1 0 6.74"/></svg></span>
+              <span>Comunidades profesionales</span>
+            </a>
+            <a class="quick-link-card" href="../../Gestión de Mentorías/pddw-10-gestion-mentorias.html">
+              <span class="icon-circle" style="background:var(--accent-purple)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4V4z"/></svg></span>
+              <span>Mentorías</span>
+            </a>
+            <a class="quick-link-card" href="../../Gestión de Oportunidades Laborales/pddw-11-oportunidades-laborales.html">
+              <span class="icon-circle" style="background:var(--accent-teal)" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span>
+              <span>Oportunidades laborales</span>
+            </a>
+            <a class="quick-link-card" href="../../Gestión Comunicados/pddw-12-gestion-comunicados.html">
+              <span class="icon-circle" style="background:var(--accent-pink)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10v4h3l6 4V6l-6 4H3z"/><path d="M14 9a3 3 0 0 1 0 6"/></svg></span>
+              <span>Noticias</span>
+            </a>
+            <a class="quick-link-card" href="../../Perfil de Egresado/pddw-3-perfil-egresado.html">
+              <span class="icon-circle" style="background:var(--primary-blue)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8a2 2 0 0 1 2 2v13l-3-2-3 2-3-2-3 2V6a2 2 0 0 1 2-2Z"/><path d="M9 9h6M9 12h6"/></svg></span>
+              <span>Mis títulos</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="dashboard-panel">
+          <div class="panel-head"><h3>Próximas actividades</h3></div>
+          <div id="lista-proximas-actividades" class="dashboard-list"></div>
+        </div>
+
+        <div class="dashboard-panel">
+          <div class="panel-head"><h3>Oportunidades destacadas</h3></div>
+          <div id="lista-oportunidades-destacadas" class="dashboard-list"></div>
+        </div>
+
+        <div class="dashboard-panel dashboard-panel--full">
+          <div class="panel-head"><h3>Comunidades a las que pertenecés</h3></div>
+          <div id="lista-comunidades-egresado" class="dashboard-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-section hub-section--alt" id="actividad-reciente" data-role="registro,bienestar">
+      <div class="hub-heading">
+        <p class="eyebrow">Lo último de la comunidad</p>
+        <h2>Actividades y comunicados recientes</h2>
+        <p>Un adelanto de lo que se está moviendo — la versión completa vive en la página pública informativa.</p>
+      </div>
+
+      <div class="hub-teaser-grid">
+        <article class="act-card act-card--image" style="--act-bg:url('../../assets/img/cyberchallgenge.png')">
+          <span class="act-badge act-badge--purple">Evento</span>
+          <a class="act-card-link" href="../../Gestión de Actividades/pddw-8-gestion-actividades.html" aria-label="Cyber Challenge 2026 CENFOTEC"></a>
+        </article>
+        <article class="act-card act-card--image" style="--act-bg:url('../../assets/img/ethicalhacking.png')">
+          <span class="act-badge act-badge--pink">Actividad</span>
+          <a class="act-card-link" href="../../Gestión de Actividades/pddw-8-gestion-actividades.html" aria-label="Taller: Introducción al Ethical Hacking"></a>
+        </article>
+        <article class="act-card act-card--image" style="--act-bg:url('../../assets/img/actualiza-tus-datos.png')">
+          <span class="act-badge act-badge--teal">Comunicado</span>
+          <a class="act-card-link" href="../../Gestión Comunicados/pddw-12-gestion-comunicados.html" aria-label="Actualiza tus datos y mantente conectado"></a>
+        </article>
+      </div>
+
+      <div class="act-cta" style="text-align:center; margin-top:2.5rem;">
+        <a href="../../Pública informativa/Frontend/index.html#actividades-destacadas" class="act-btn act-btn--outline">Ver la página pública informativa <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacto">
+  <div class="footer-brand">
+    <img src="../../assets/img/logo-cenfotec-alumni.png" alt="CENFOTEC Alumni">
+    <p>Plataforma oficial de la comunidad de egresados de la Universidad CENFOTEC.<br><br>
+    Teléfono: +506 4000 3950<br>
+WhatsApp: +506 6000 8050<br>
+Correo electrónico: info@ucenfotec.ac.cr <br>
+Dirección: Barrio Francisco Peralta, sobre Avenida Central y Calle 33, 10104 San José, Provincia de San José, Costa Rica.</p>
+  </div>
+
+  <nav class="footer-nav" aria-label="Enlaces rápidos">
+    <h4>Enlaces rápidos</h4>
+    <ul>
+      <li><a href="../../Gestión de Actividades/pddw-8-gestion-actividades.html">Actividades</a></li>
+      <li><a href="../../Gestión Comunidades/pddw-9-gestion-comunidades.html">Comunidades</a></li>
+      <li><a href="../../Gestión de Mentorías/pddw-10-gestion-mentorias.html">Mentorías</a></li>
+      <li><a href="../../Gestión de Oportunidades Laborales/pddw-11-oportunidades-laborales.html">Oportunidades</a></li>
+      <li><a href="../../Gestión Comunicados/pddw-12-gestion-comunicados.html">Noticias</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <nav class="footer-nav" aria-label="Soporte">
+    <h4>Soporte</h4>
+    <ul>
+      <li><a href="faq.html">Preguntas frecuentes</a></li>
+      <li><a href="terminos.html">Términos y condiciones</a></li>
+      <li><a href="privacidad.html">Política de privacidad</a></li>
+    </ul>
+  </nav>
+
+  <div class="footer-social">
+    <h4>Síguenos</h4>
+    <ul class="social-icons">
+      <li><a href="#" aria-label="Facebook de CENFOTEC Alumni"><img src="../../assets/img/face-icon.png" alt=""></a></li>
+      <li><a href="#" aria-label="LinkedIn de CENFOTEC Alumni"><img src="../../assets/img/link-icon.png" alt=""></a></li>
+      <li><a href="#" aria-label="Instagram de CENFOTEC Alumni"><img src="../../assets/img/insta-icon.png" alt=""></a></li>
+      <li><a href="#" aria-label="YouTube de CENFOTEC Alumni"><img src="../../assets/img/youtube-icon.png" alt=""></a></li>
+    </ul>
+    <p><br>© 2024 Universidad CENFOTEC. Todos los derechos reservados.</p>
+  </div>
+  </footer>
+
+  <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/validation.js"></script>
+  <script src="../../assets/js/session.js"></script>
+  <script src="../../assets/js/seed.js"></script>
+  <script src="js/inicio.js"></script>
+</body>
+</html>

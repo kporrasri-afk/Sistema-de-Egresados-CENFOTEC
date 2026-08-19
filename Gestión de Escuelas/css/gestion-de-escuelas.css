@@ -1,0 +1,24 @@
+/* gestion-de-escuelas.css
+   Estilos propios de esta página. Todo lo compartido (header, tablas,
+   formularios, colores) ya viene de styles.css y app-shell.css. */
+
+/* Sigla de cada escuela como "chip" de color, en vez de texto plano,
+   para que la tabla se lea más viva sin salirse de la paleta. */
+.school-tag {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--white);
+}
+.school-tag--soft  { background: var(--accent-violet); }
+.school-tag--cyber { background: var(--accent-plum); }
+.school-tag--isys  { background: var(--accent-blue); }
+.school-tag--otro  { background: var(--module-accent); }
+
+.data-table td:nth-child(3) {
+  color: var(--accent-teal);
+  font-weight: 700;
+}

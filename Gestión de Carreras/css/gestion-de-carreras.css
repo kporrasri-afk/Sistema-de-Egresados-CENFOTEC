@@ -1,0 +1,61 @@
+/* ==========================================================================
+   GESTION-DE-CARRERAS.CSS
+   Estilos propios del módulo "Gestión de Carreras Académicas" (RF-05).
+   Se carga después de styles.css y app-shell.css, solo agrega detalles
+   visuales específicos de esta página (no repite reglas del shell).
+   ========================================================================== */
+
+/* Icono del hero: círculo con leve resplandor del color del módulo */
+.page-hero-icon {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.25) inset;
+}
+
+/* Resalta el nombre de la carrera en la tabla como dato principal */
+.data-table td:first-child {
+  font-weight: 700;
+  color: var(--navy-deep);
+}
+
+/* Chip de color para la columna "Escuela" */
+.data-table td:nth-child(2) {
+  position: relative;
+  padding-left: 1.6rem;
+  color: var(--accent-purple);
+  font-weight: 600;
+}
+.data-table td:nth-child(2)::before {
+  content: "";
+  position: absolute;
+  left: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--module-accent, var(--accent-purple));
+}
+
+/* Código de carrera con estilo tipo "badge" monoespaciado */
+.data-table td:nth-child(3) {
+  font-family: 'Courier New', monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  color: var(--accent-blue);
+}
+
+/* Duración con acento suave */
+.data-table td:nth-child(4) {
+  color: var(--gray-text);
+}
+
+/* Pequeño realce de foco en el select del formulario */
+#escuela-carrera:focus {
+  border-color: var(--module-accent, var(--accent-purple));
+  box-shadow: 0 0 0 3px rgba(113, 44, 134, 0.12);
+}
+
+/* Botón cancelar: hover sutil coherente con la paleta */
+.form-actions .btn-outline:hover {
+  background: var(--off-white);
+}

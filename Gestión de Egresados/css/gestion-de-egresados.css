@@ -1,0 +1,34 @@
+/* gestion-de-egresados.css
+   Estilos propios de esta página. Todo lo compartido (header, tablas,
+   formularios, colores) ya viene de styles.css y app-shell.css. */
+
+/* Carrera de cada egresado como "chip" de color, para que la tabla
+   se lea más viva sin salirse de la paleta. */
+.career-tag {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--white);
+}
+.career-tag--soft { background: var(--accent-blue); }
+.career-tag--game { background: var(--accent-pink); }
+
+/* Formulario de importación CSV: un poco más compacto que el de
+   registro manual, con la nota de validación destacada al final. */
+.csv-form {
+  border-left-color: var(--accent-teal);
+}
+
+.csv-note {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--off-white);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--gray-text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}

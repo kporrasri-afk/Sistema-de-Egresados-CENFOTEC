@@ -1,0 +1,867 @@
+
+:root {
+  /* Primarios oficiales */
+  --primary-dark:  #164a98;
+  --primary-blue:  #006AEA;
+  --primary-light: #9CC8FF;
+  --gray-light:    #d2d2d2;
+  --gray-text:     #7c7b75;
+
+  /* Acentos oficiales (secundarios del libro) */
+  --accent-plum:   #590E54;
+  --accent-purple: #70308C;
+  --accent-violet: #6E30F2;
+  --accent-blue:   #0583F2;
+  --accent-teal:   #428C8C;
+
+  /* Neutro oscuro de soporte, solo para fondos grandes tipo mockup */
+  --navy-deep:  #26166f;
+  --navy-mid:   #1B1140;
+
+  /* Neutros de soporte para texto/fondos claros */
+  --white:      #FFFFFF;
+  --off-white:  #F6F7FB;
+  --text-dark:  #191830;
+  --border:     #E4E6F0;
+
+  /* Tipografía (sustitutos gratuitos de Din Alternate Bold / Circular Std,
+     ver nota en la guía sobre licencias) */
+  --font-heading: 'Poppins', 'Din Alternate Bold', 'Arial Narrow', sans-serif;
+  --font-body:    'Inter', 'Circular Std', -apple-system, sans-serif;
+
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 20px 45px rgba(18, 11, 46, 0.35);
+  --shadow-soft: 0 10px 25px rgba(22, 74, 152, 0.12);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap');
+
+/* ---------- Reset básico ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  background: var(--white);
+  line-height: 1.55;
+}
+
+img { max-width: 100%; display: block; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+ul { list-style: none; }
+a { text-decoration: none; color: inherit; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.btn:hover { transform: translateY(-1px); opacity: 0.92; }
+.btn-icon { width: 18px; height: 18px; fill: currentColor; }
+
+.btn-primary {
+  background: var(--primary-blue);
+  color: var(--white);
+}
+.btn-secondary {
+  background: var(--accent-violet);
+  color: var(--white);
+}
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--accent-violet);
+  color: var(--accent-violet);
+}
+
+.btn btn-outline {
+  color:var(--primary-blue);
+  border-color:var(--primary-blue);
+}
+
+.btn-ghost {
+  background: rgba(255,255,255,0.08);
+  border: 1.5px solid #2993ff;
+  color: var(--module-accent);
+}
+
+.link-arrow {
+  display: inline-block;
+  color: var(--gray-light);
+  font-weight: 600;
+  margin-top: 0.6rem;
+  padding: 0.6rem 1.2rem;
+  border: 1.5px solid var(--accent-blue);
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.eyebrow {
+  padding: 0.5rem 0.2rem;
+  color: var(--accent-teal);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: block;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+  gap: 1.5rem;
+  /* AJUSTE DE PADDING: Cambiamos 3rem por 4rem para que el logo se alinee 
+    exactamente en la misma línea vertical donde empieza tu texto "Conecta." */
+  padding: 1.1rem 4rem; 
+  background: transparent;
+  position: absolute; 
+  top: 0;
+  left: 0;
+  width: 100%;        
+  z-index: 10;     
+}
+
+.site-header .logo img { 
+  height: 54px; 
+  margin: 0; 
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.main-nav a {
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0.85;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+}
+.main-nav a:hover,
+.main-nav a.active {
+  opacity: 1;
+  border-bottom-color: var(--accent-blue);
+}
+
+.header-actions { display: flex; gap: 0.75rem; flex-shrink: 0; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 640px;
+  display: flex;
+  align-items: center;
+  color: var(--white);
+  padding-top: 85px
+}
+
+/* Capa 1 (la más al fondo): la foto, estirada a todo el hero */
+.hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-image img {
+  width: 320%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 70%
+}
+
+/* Capa 2: el degradado de marca, encima de la foto */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    /* 0. Franja oscura SOLO arriba, a todo el ancho: le da contraste al
+       header completo (logo, nav y los botones de la derecha) sin oscurecer
+       el resto del hero. */
+    linear-gradient(to bottom, rgba(10, 6, 36, 0.68) 0%, rgba(10, 6, 36, 0.32) 65%, transparent 100%),
+
+    /* 1. El destello azul/morado suave que ilumina el centro del cielo, detrás de los birretes */
+    radial-gradient(ellipse 50% 40% at 45% 25%, rgba(110, 48, 242, 0.15), transparent 70%),
+
+    /* 2. El degradado principal inclinado (110deg) que oscurece la zona del texto y se limpia por completo en el estudiante */
+    linear-gradient(110deg,
+      var(--navy-deep) 0%,
+      rgba(7, 14, 69, 0.95) 25%,     /* Azul ultra oscuro sólido detrás del texto principal */
+      rgba(15, 23, 90, 0.8) 45%,      /* Empieza a aclararse sutilmente en los botones */
+      rgba(27, 38, 125, 0.3) 60%,     /* Azul de transición muy suave y transparente */
+      transparent 72%                /* <--- Aquí la esquina superior derecha y el estudiante quedan 100% limpios */
+    );
+  background-size: 100% 190px, 100% 100%, 100% 100%;
+  background-position: top left, center, top left;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+}
+
+
+/* Capa 3: el texto, encima de todo */
+.hero-text {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+  padding: 35px 3rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  color: var(--white);
+  margin: 0.5rem 0 1.25rem;
+  margin-top: 0.5px;
+}
+.hero h1 .highlight      { color: var(--primary-blue); }
+.hero h1 .highlight-alt  { color: var(--accent-violet); }
+
+.hero-description {
+  color: rgba(255,255,255,0.85);
+  max-width: 46ch;
+  margin-bottom: 2rem;
+}
+
+.hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; position: relative; z-index: 2; }
+
+/* ---------- Tarjetas "neón" Iniciar sesión / Crear cuenta ---------- */
+/* ---------- Tarjetas "neón" Iniciar sesión / Crear cuenta ---------- */
+/* ---------- Tarjetas "neón" Iniciar sesión / Crear cuenta ---------- */
+.hero-auth-cards {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1rem;            /* Reducido de 1.25rem a 1rem para ahorrar espacio */
+  position: relative;
+  z-index: 2;
+  margin-top: 0.5rem; 
+  max-width: 440px;     /* Reducido a 440px para que todo el bloque sea más angosto */
+  width: 100%; 
+}
+
+.auth-card {
+  flex: 1 1 180px;      /* Reducido el tamaño base de 230px a 180px */
+  max-width: 210px;     /* Reducido el ancho máximo de 290px a 210px */
+  margin-top: -0.90rem;
+  padding: 1rem;        /* Reducido el relleno interno de 1.5rem a 1rem */
+  border-radius: var(--radius);
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(255,255,255,0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;         /* Espacio interno entre textos ligeramente menor */
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.auth-card:hover { transform: translateY(-3px); }
+.auth-card-icon {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 0.4rem;
+}
+.auth-card-icon svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.auth-card-title { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--white); }
+.auth-card-desc { font-size: 0.82rem; color: rgba(255,255,255,0.72); }
+.auth-card-arrow {
+  margin-top: 0.5rem;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.08);
+}
+.auth-card-arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.auth-card--blue {
+  border-color: rgba(5,131,242,0.5);
+  box-shadow: 0 0 0 1px rgba(5,131,242,0.15), 0 12px 30px rgba(5,131,242,0.18);
+}
+.auth-card--blue .auth-card-icon { background: var(--accent-blue); box-shadow: 0 0 22px rgba(5,131,242,0.55); }
+.auth-card--blue:hover { border-color: var(--accent-blue); box-shadow: 0 0 0 1px var(--accent-blue), 0 16px 36px rgba(5,131,242,0.32); }
+.auth-card--blue .auth-card-arrow { color: var(--accent-blue); }
+
+.auth-card--purple {
+  border-color: rgba(110,48,242,0.5);
+  box-shadow: 0 0 0 1px rgba(110,48,242,0.15), 0 12px 30px rgba(110,48,242,0.18);
+}
+.auth-card--purple .auth-card-icon { background: var(--accent-violet); box-shadow: 0 0 22px rgba(110,48,242,0.55); }
+.auth-card--purple:hover { border-color: var(--accent-violet); box-shadow: 0 0 0 1px var(--accent-violet), 0 16px 36px rgba(110,48,242,0.32); }
+.auth-card--purple .auth-card-arrow { color: var(--accent-violet); }
+
+/* ---------- Franja de beneficios (tarjeta flotante sobre el hero) ---------- */
+.value-props {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.5rem;
+  margin: 50px 3rem 0;
+  padding: 2.1rem 2rem;
+  background: var(--navy-deep);
+  border-radius: var(--radius);
+  border: 1px solid var(--accent-violet);
+  box-shadow: var(--shadow);
+}
+
+.value-card {
+  text-align:
+  center; color:
+  var(--white);
+  padding: 0.5rem;
+  border-left: 1px solid var(--accent-violet);
+  }
+
+.value-card img { width: 40px; height: 40px; margin: 0 auto 0.85rem; }
+.value-card h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+.value-card p  { font-size: 1rem; color: rgba(255,255,255,0.7); }
+
+.value-card--teal   h3 { color: var(--accent-teal); font-size: 1.25rem; }
+.value-card--purple  h3 { color: var(--accent-purple); font-size: 1.25rem;}
+.value-card--blue     h3 { color: var(--accent-blue); font-size: 1.25rem;}
+.value-card--pink     h3 { color: var(--accent-purple); font-size: 1.25rem;} /* variante clara del plum, legible sobre fondo oscuro */
+.value-card--violet   h3 { color: var(--accent-violet); font-size: 1.25rem;}
+
+.value-card--teal img {
+  width: 40px; height: 40px; margin: 0 auto 0.85rem;
+  filter: invert(39%) sepia(91%) saturate(2257%) hue-rotate(147deg) brightness(94%) contrast(102%);
+}
+
+.value-card--purple img {
+  width: 40px; height: 40px; margin: 0 auto 0.85rem;
+  filter: invert(19%) sepia(82%) saturate(3015%) hue-rotate(272deg) brightness(85%) contrast(92%);;
+}
+
+.value-card--blue img {
+  width: 40px; height: 40px; margin: 0 auto 0.85rem;
+  filter: invert(47%) sepia(87%) saturate(548%) hue-rotate(162deg) brightness(91%) contrast(87%);
+}
+
+.value-card--pink img {
+  width: 40px; height: 40px; margin: 0 auto 0.85rem;
+  filter: invert(19%) sepia(82%) saturate(3015%) hue-rotate(272deg) brightness(85%) contrast(92%);;
+}
+/* ---------- Bienvenido de nuevo (sección extra del landing) ---------- */
+.welcome-back { padding: 5rem 3rem; max-width: 900px; margin: 0 auto; text-align: center; }
+.welcome-back h2 { font-size: clamp(2rem, 4vw, 2.75rem); margin: 0.5rem 0 1.5rem; color: var(--text-dark); }
+.welcome-back-lead { color: var(--gray-text); margin-bottom: 3rem; max-width: 65ch; margin-left: auto; margin-right: auto; }
+
+.welcome-items { display: flex; flex-direction: column; gap: 1.5rem; text-align: left; }
+.welcome-item {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  padding: 1.75rem 2rem;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--item-color, var(--accent-teal));
+  box-shadow: 0 0 18px -8px var(--item-color, var(--accent-teal));
+}
+.welcome-item-icon {
+  flex-shrink: 0;
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  border: 1.5px solid var(--item-color, var(--accent-teal));
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 14px -4px var(--item-color, var(--accent-teal));
+}
+.welcome-item-icon svg { width: 30px; height: 30px; fill: none; stroke: var(--item-color, var(--accent-teal)); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.welcome-item h3 { color: var(--item-color, var(--accent-teal)); font-size: 1.2rem; margin-bottom: 0.5rem; }
+.welcome-item p { color: var(--text-dark); opacity: 0.8; font-size: 0.92rem; }
+
+.welcome-back-more {
+  margin-top: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+.welcome-back-more .icon-circle {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent-violet);
+  color: var(--accent-violet);
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ---------- Sobre el programa ---------- */
+.about-program {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start; /* la columna de texto puede ser más alta sin estirar la otra */
+  gap: 2rem 3rem;
+  padding: 5rem 3rem 4rem;
+  background: var(--off-white);
+  margin: 5rem;
+}
+
+.about-program h2 { font-size: 1.9rem; margin-bottom: 1rem; color: var(--navy-deep); }
+.about-program p:not(.eyebrow) {
+  color: var(--navy-deep);
+  margin-bottom: 1rem;
+  max-width: 75ch;
+  text-align: justify;
+}
+
+/* La imagen y las estadísticas viven juntas en su propia columna, en
+   flujo vertical, para que las estadísticas queden pegadas justo debajo
+   de la foto del campus sin importar cuánto texto haya a la izquierda. */
+.about-media { display: flex; flex-direction: column; gap: 2rem; }
+
+.about-image img {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.link-arrow {
+  color: var(--accent-blue);
+  font-weight: 600;
+}
+
+/* Va justo debajo de la foto del campus, dentro de .about-media, con el
+   mismo ancho que la imagen (no a todo el ancho de la sección). Grid de
+   2x2: con solo el ancho de la foto no entran las 4 en una fila. */
+.stats {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 150px;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  
+}
+
+.stats li { display: flex;
+    flex-direction: column; 
+    align-items: center; 
+    text-align: center; 
+    gap: 0.5rem; }
+
+.stat-icon {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+.stat-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.stat-icon--purple { background: var(--accent-violet); }
+.stat-icon--blue   { background: var(--primary-blue); }
+.stat-icon--teal   { background: var(--accent-teal); }
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+}
+.stat-label { color: var(--primary-dark); font-size: 0.9rem; }
+
+/* ---------- Boletín / Newsletter ---------- */
+.newsletter {
+  max-width: 1300px;
+  margin: 0 auto 4.5rem;
+  padding: 2rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  background: linear-gradient(120deg, var(--accent-violet) 0%, var(--accent-plum) 100%);
+  border-radius: var(--radius);
+  color: var(--white);
+  box-shadow: var(--shadow);
+}
+.newsletter-text { display: flex; align-items: center; gap: 1rem; }
+.newsletter-icon {
+  flex-shrink: 0;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.15);
+}
+.newsletter-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.newsletter-text h3 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+.newsletter-text p { font-size: 0.9rem; color: rgba(255,255,255,0.85); }
+
+.newsletter-form { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.newsletter-form input {
+  min-width: 260px;
+  padding: 0.75rem 1.1rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.12);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+.newsletter-form input::placeholder { color: rgba(255,255,255,0.7); }
+.newsletter-form input:focus { outline: none; border-color: var(--white); background: rgba(255,255,255,0.18); }
+.newsletter-form button {
+  background: var(--white);
+  color: var(--accent-plum);
+}
+
+/* ==========================================================================
+   ACTIVIDADES Y NOTICIAS DESTACADAS
+   Todas las clases empiezan con "act-" a propósito, para que NO choquen
+   con ninguna clase que ya tengas en tu hoja de estilos. Pega este bloque
+   al final de tu archivo css/styles (1).css — no reemplaza nada, solo se
+   suma.
+
+   Fondo de cada tarjeta: cada <article> trae un atributo inline
+   style="--act-bg:url('...')" en el HTML. Ahí es donde pones la imagen
+   que vayas a usar para cada una (solo cambia la ruta del archivo,
+   no hace falta tocar este CSS).
+   ========================================================================== */
+
+.act-showcase {
+  padding: 4.5rem 3rem;
+  background: var(--off-white, #F6F7FB);
+  text-align: center;
+}
+
+.act-heading { max-width: 60ch; margin: 0 auto 2.5rem; }
+
+.act-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--accent-teal, #00928D);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.act-eyebrow span {
+  width: 34px;
+  height: 1px;
+  background: var(--accent-teal, #00928D);
+  position: relative;
+}
+.act-eyebrow span::before {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--accent-teal, #00928D);
+  transform: translate(-50%, -50%);
+}
+
+.act-showcase h2 {
+  font-family: var(--font-heading, inherit);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--text-dark, #191830);
+  margin-bottom: 0.75rem;
+}
+
+.act-lead { color: var(--gray-text, #7c7b75); }
+
+/* ---------- Carrusel: flechas + tarjeta destacada ---------- */
+.act-carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.act-arrow {
+  flex-shrink: 0;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--white, #fff);
+  box-shadow: 0 6px 18px rgba(18, 11, 46, 0.15);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: var(--text-dark, #191830);
+  transition: transform 0.15s ease;
+}
+.act-arrow:hover { transform: scale(1.06); }
+.act-arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Tarjeta destacada = un solo deck de diapositivas (una por evento). Cada
+   diapositiva muestra la imagen COMPLETA (object-fit: contain, nunca se
+   recorta) y dedica una franja aparte, debajo de la foto, para la etiqueta... */
+.act-featured {
+  position: relative;
+  flex: 1;
+  border-radius: var(--radius, 18px);
+  overflow: hidden;
+  background: var(--navy-deep, #120B2E);
+  box-shadow: var(--shadow-soft);
+}
+
+.act-slides { position: relative; }
+
+.act-slide { display: none; }
+.act-slide.act-slide--active { display: flex; flex-direction: column; }
+
+/* Área de la imagen: alto fijo por proporción, la foto se ve completa
+   siempre (nunca recortada) gracias a object-fit: contain. */
+.act-slide-media {
+  position: relative;
+  aspect-ratio: 2.15 / 1;
+  background: var(--navy-deep, #120B2E);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.act-slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+/* La etiqueta va SOBRE la foto pero solo en su esquina superior izquierda,
+   ocupa lo mínimo posible y nunca se acerca al botón. */
+.act-slide-media .act-badge {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 2;
+  box-shadow: 0 4px 14px rgba(18,11,46,0.35);
+}
+
+/* Franja aparte DEBAJO de la imagen: aquí vive el botón, así nunca tapa
+   ni sabotea la foto de arriba. */
+.act-slide-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding: 1.5rem 2rem;
+  background: var(--navy-deep, #120B2E);
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.act-slide-info h3 {
+  font-family: var(--font-heading, inherit);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: var(--white, #fff);
+  margin: 0;
+  line-height: 1.25;
+}
+
+/* ---------- Tarjetas pequeñas (usadas en el teaser de la Página de inicio) ---------- */
+.act-grid {
+  max-width: 1400px;
+  margin: 1.75rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  text-align: left;
+}
+
+.act-card {
+  position: relative;
+  min-height: 240px;
+  border-radius: var(--radius, 18px);
+  overflow: hidden;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  color: var(--white, #fff);
+  background-color: var(--navy-deep, #120B2E);
+  background-image:
+    linear-gradient(160deg, rgba(18,11,46,0.94) 0%, rgba(18,11,46,0.8) 55%, rgba(18,11,46,0.4) 100%),
+    var(--act-bg);
+  background-size: cover;
+  background-position: center;
+}
+
+.act-card h3 { font-size: 1.15rem; margin: 0.9rem 0 0.6rem; line-height: 1.25; }
+.act-card p  { color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 1rem; flex-grow: 1; }
+
+/* Variante de solo imagen: sin texto, solo la etiqueta arriba y la foto de
+   fondo bien visible (degradado suave, solo para que la etiqueta se lea). */
+.act-card--image {
+  background-image:
+    linear-gradient(180deg, rgba(18,11,46,0.75) 0%, rgba(18,11,46,0.1) 35%, rgba(18,11,46,0.1) 70%, rgba(18,11,46,0.55) 100%),
+    var(--act-bg);
+  background-size: cover;
+  background-position: center;
+}
+.act-card-link { position: absolute; inset: 0; }
+
+/* ---------- Badges (etiquetas de estado) ---------- */
+.act-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--white, #fff);
+}
+.act-badge--teal   { background: var(--accent-teal, #00928D); }
+.act-badge--purple { background: var(--accent-purple, #712C86); }
+.act-badge--pink   { background: var(--accent-pink, #C81F66); }
+
+/* ---------- Enlaces "Leer más / Ver detalles / Actualizar ahora" ---------- */
+.act-link {
+  color: var(--accent-blue, #2B93D1);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.act-link span { display: inline-block; transition: transform 0.15s ease; }
+.act-link:hover span { transform: translateX(3px); }
+
+/* ---------- Botones propios de esta sección ---------- */
+.act-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-sm, 12px);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+}
+.act-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+.act-btn--solid {
+  background: var(--accent-blue, #2B93D1);
+  color: var(--white, #fff);
+}
+.act-btn--ghost {
+  background: transparent;
+  color: var(--white, #fff);
+}
+.act-btn--outline {
+  background: transparent;
+  border: 1.5px solid var(--accent-blue, #2B93D1);
+  color: var(--accent-blue, #2B93D1);
+  border-radius: 999px;
+}
+
+.act-buttons { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+
+.act-cta { margin-top: 2.5rem; }
+
+/* ---------- Puntos indicadores del carrusel ---------- */
+.act-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+}
+.act-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gray-light, #d2d2d2);
+  display: inline-block;
+}
+.act-dot--active { background: var(--accent-blue, #2B93D1); width: 22px; border-radius: 999px; }
+
+
+
+/* ---------- Footer ---------- */
+.site-footer {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 2rem;
+  padding: 3rem;
+  background: var(--navy-deep);
+  color: rgba(255,255,255,0.85);
+}
+
+.footer-brand img { height: 34px; margin-bottom: 0.75rem; }
+.footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+
+.footer-nav h4, .footer-social h4 {
+  color: var(--white);
+  font-size: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.footer-nav ul { display: flex; flex-direction: column; gap: 0.55rem; }
+.footer-nav a { font-size: 0.85rem; color: rgba(255,255,255,0.65); }
+.footer-nav a:hover { color: var(--accent-blue); }
+
+.social-icons { display: flex; gap: 0.75rem; }
+.social-icons img { width: 18px; height: 18px; }
+.social-icons a {
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  filter: brightness(0) invert(1);
+}
+/* ==========================================================================
+   RESPONSIVE (RNF-02)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .hero { min-height: 560px; }
+  .hero-text { padding: 3rem 2rem; max-width: 100%; }
+  .hero-image img { object-position: center 20%; }
+
+  .value-props { grid-template-columns: repeat(3, 1fr); margin: -50px 2rem 0; padding: 2rem; }
+
+  .about-program { grid-template-columns: 1fr; padding: 3rem 2rem; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+
+  .newsletter { margin: 2rem; padding: 1.5rem 2rem; }
+
+  .site-footer { grid-template-columns: 1fr 1fr; padding: 2.5rem 2rem; }
+}
+
+@media (max-width: 640px) {
+  .site-header { flex-direction: column; align-items: flex-start; padding: 1rem 1.25rem; gap: 1rem; }
+  .main-nav ul { display: none; } /* reemplazar por menú hamburguesa en una fase posterior */
+  .header-actions { width: 100%; justify-content: space-between; }
+
+  .hero { padding: 0; min-height: 500px; }
+  .hero-text { padding: 2.5rem 1.25rem 4.5rem; }
+
+  .value-props { grid-template-columns: repeat(2, 1fr); margin: -40px 1.25rem 0; padding: 1.5rem; }
+
+  .about-program { padding: 2.5rem 1.25rem; }
+  .stats { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+
+  .newsletter { flex-direction: column; align-items: flex-start; margin: 1.5rem 1.25rem; padding: 1.5rem; }
+  .newsletter-form input { min-width: 0; width: 100%; }
+
+  .site-footer { grid-template-columns: 1fr; padding: 2rem 1.25rem; }
+
+  .act-slide-media { aspect-ratio: 4 / 3; }
+  .act-slide-footer { flex-direction: column; align-items: flex-start; padding: 1.25rem 1.5rem; }
+}

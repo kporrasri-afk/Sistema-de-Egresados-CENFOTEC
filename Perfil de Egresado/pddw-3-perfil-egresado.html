@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Perfil | CENFOTEC Alumni</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/app-shell.css">
+  <link rel="stylesheet" href="css/perfil-egresado.css">
+</head>
+<body style="--module-accent: var(--primary-blue)">
+
+  <header class="site-header app-header">
+    <div class="logo">
+      <a href="../Inicio/Frontend/index.html"><img src="../assets/img/logo-cenfotec-alumni.png" alt="CENFOTEC Alumni"></a>
+    </div>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <ul>
+        <li data-role="registro,bienestar,egresado"><a href="../Inicio/Frontend/index.html"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Inicio</span></a></li>
+        <li data-role="egresado"><a href="../Perfil de Egresado/pddw-3-perfil-egresado.html" class="active"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span>Mi perfil</span></a></li>
+        <li data-role="registro"><a href="../Gestión de Egresados/pddw-4-gestion-egresados.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span>Egresados</span></a></li>
+        <li data-role="registro"><a href="../Gestión de Títulos/pddw-5-gestion-titulos.html"><svg viewBox="0 0 24 24"><path d="M8 4h8a2 2 0 0 1 2 2v13l-3-2-3 2-3-2-3 2V6a2 2 0 0 1 2-2Z"/><path d="M9 9h6M9 12h6"/></svg><span>Títulos</span></a></li>
+        <li data-role="registro"><a href="../Gestión de Carreras/pddw-6-gestion-carreras.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-2 5-5 2 2-5 5-2Z"/></svg><span>Carreras</span></a></li>
+        <li data-role="registro"><a href="../Gestión de Escuelas/pddw-7-gestion-escuelas.html"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/><path d="M9 12h.01M15 12h.01M9 8h.01M15 8h.01"/></svg><span>Escuelas</span></a></li>
+        <li data-role="bienestar,egresado"><a href="../Gestión de Actividades/pddw-8-gestion-actividades.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Actividades</span></a></li>
+        <li data-role="bienestar,egresado"><a href="../Gestión Comunidades/pddw-9-gestion-comunidades.html"><svg viewBox="0 0 24 24"><path d="M17 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 5 18.5V20"/><circle cx="9.5" cy="8.5" r="3.5"/><path d="M19 20v-1.5a3.5 3.5 0 0 0-2.5-3.36"/><path d="M14 5.13a3.5 3.5 0 0 1 0 6.74"/></svg><span>Comunidades</span></a></li>
+        <li data-role="bienestar,egresado"><a href="../Gestión de Mentorías/pddw-10-gestion-mentorias.html"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4V4z"/></svg><span>Mentorías</span></a></li>
+        <li data-role="bienestar,egresado"><a href="../Gestión de Oportunidades Laborales/pddw-11-oportunidades-laborales.html"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg><span>Oportunidades</span></a></li>
+        <li data-role="bienestar,egresado"><a href="../Gestión Comunicados/pddw-12-gestion-comunicados.html"><svg viewBox="0 0 24 24"><path d="M3 10v4h3l6 4V6l-6 4H3z"/><path d="M14 9a3 3 0 0 1 0 6"/></svg><span>Comunicados</span></a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="user-chip">
+        <span class="user-avatar" id="header-avatar">--</span>
+        <div class="user-chip-text">
+          <span class="user-name" id="header-nombre">Cargando…</span>
+          <span class="user-role" id="header-rol">…</span>
+        </div>
+      </div>
+      <button type="button" id="btn-cerrar-sesion" class="btn btn-outline">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="module-hero module-hero--photo" style="--hero-bg:url('../assets/img/hero-perfil.png'); --module-accent: var(--primary-blue)">
+      <div class="module-hero-inner">
+        <p class="eyebrow">Perfil</p>
+        <h1 id="hero-nombre">Mi Perfil</h1>
+        <p>Consultá y administrá tu información como egresado de CENFOTEC.</p>
+      </div>
+    </section>
+
+    <div class="page-content">
+
+      <h2 class="section-title">Información personal <span class="section-subtitle">(gestionada por Registro — RF-07)</span></h2>
+      <div class="profile-view-grid">
+        <div><span class="profile-field-label">Identificación</span><p id="perfil-identificacion"></p></div>
+        <div><span class="profile-field-label">Nombre completo</span><p id="perfil-nombre"></p></div>
+        <div><span class="profile-field-label">Correo institucional</span><p id="perfil-correo"></p></div>
+        <div><span class="profile-field-label">Fecha de registro</span><p id="perfil-fecha-registro"></p></div>
+      </div>
+
+      <h2 class="section-title">Información profesional</h2>
+      <p id="perfil-feedback" class="form-feedback"></p>
+      <p id="perfil-profesional-aviso" class="profile-notice" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        Completá tu información profesional para que la comunidad te conozca mejor.
+      </p>
+
+      <div id="perfil-profesional-vista" class="profile-view-grid">
+        <div><span class="profile-field-label">Empresa actual</span><p id="vista-empresa"></p></div>
+        <div><span class="profile-field-label">Puesto</span><p id="vista-puesto"></p></div>
+        <div><span class="profile-field-label">Área profesional</span><p id="vista-area"></p></div>
+        <div><span class="profile-field-label">Correo personal</span><p id="vista-correo-personal"></p></div>
+        <div><span class="profile-field-label">Teléfono</span><p id="vista-telefono"></p></div>
+        <div><span class="profile-field-label">LinkedIn</span><p id="vista-linkedin"></p></div>
+        <div><span class="profile-field-label">Portafolio</span><p id="vista-portafolio"></p></div>
+      </div>
+      <div class="form-actions">
+        <button type="button" id="btn-editar-profesional" class="btn btn-primary">Editar información</button>
+      </div>
+
+      <form class="crud-form" id="form-perfil" action="#" method="post" hidden>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="correo-personal">Correo personal</label>
+            <input type="email" id="correo-personal" name="correo-personal">
+          </div>
+          <div class="form-field">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono">
+          </div>
+          <div class="form-field">
+            <label for="empresa">Empresa actual</label>
+            <input type="text" id="empresa" name="empresa">
+          </div>
+          <div class="form-field">
+            <label for="puesto">Puesto actual</label>
+            <input type="text" id="puesto" name="puesto">
+          </div>
+          <div class="form-field">
+            <label for="area">Área profesional</label>
+            <select id="area" name="area">
+              <option value="">Seleccioná un área</option>
+              <option>Desarrollo Web</option>
+              <option>Data &amp; Analytics</option>
+              <option>Ingeniería de Software</option>
+              <option>Ciberseguridad</option>
+              <option>Inteligencia Artificial</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="linkedin">Perfil de LinkedIn</label>
+            <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/tu-usuario">
+          </div>
+          <div class="form-field form-field--full">
+            <label for="portafolio">Portafolio profesional</label>
+            <input type="url" id="portafolio" name="portafolio" placeholder="https://tu-portafolio.com">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+          <button type="button" id="btn-cancelar-profesional" class="btn btn-ghost">Cancelar</button>
+        </div>
+      </form>
+
+      <h2 class="section-title">Escuela académica</h2>
+      <div id="escuela-academica-contenedor"></div>
+
+      <h2 class="section-title">Comunidad</h2>
+      <div id="comunidad-contenedor"></div>
+
+      <h2 class="section-title">Mis títulos <span class="section-subtitle">(consulta — RF-07)</span></h2>
+      <div id="titulos-contenedor">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tipo de programa</th>
+                <th>Carrera</th>
+                <th>Escuela</th>
+                <th>Año</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="titulos-tbody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2 class="section-title">Actividad reciente</h2>
+      <div id="actividad-contenedor">
+        <div class="empty-hint">
+          <p>Todavía no tenés actividad reciente registrada.</p>
+          <a href="../Gestión de Actividades/pddw-8-gestion-actividades.html" class="btn btn-secondary">Explorar actividades</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" id="contacto">
+    <div class="footer-brand">
+      <img src="../assets/img/logo-cenfotec-alumni.png" alt="CENFOTEC Alumni">
+      <p>Plataforma oficial de la comunidad de egresados de la Universidad CENFOTEC.<br><br>
+      Teléfono: +506 4000 3950<br>
+      WhatsApp: +506 6000 8050<br>
+      Correo electrónico: info@ucenfotec.ac.cr <br>
+      Dirección: Barrio Francisco Peralta, sobre Avenida Central y Calle 33, 10104 San José, Provincia de San José, Costa Rica.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Enlaces rápidos">
+      <h4>Enlaces rápidos</h4>
+      <ul>
+        <li><a href="../Gestión de Actividades/pddw-8-gestion-actividades.html">Actividades</a></li>
+        <li><a href="../Gestión Comunidades/pddw-9-gestion-comunidades.html">Comunidades</a></li>
+        <li><a href="../Gestión de Mentorías/pddw-10-gestion-mentorias.html">Mentorías</a></li>
+        <li><a href="../Gestión de Oportunidades Laborales/pddw-11-oportunidades-laborales.html">Oportunidades</a></li>
+        <li><a href="../Gestión Comunicados/pddw-12-gestion-comunicados.html">Noticias</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-nav" aria-label="Soporte">
+      <h4>Soporte</h4>
+      <ul>
+        <li><a href="faq.html">Preguntas frecuentes</a></li>
+        <li><a href="terminos.html">Términos y condiciones</a></li>
+        <li><a href="privacidad.html">Política de privacidad</a></li>
+      </ul>
+    </nav>
+    <div class="footer-social">
+      <h4>Síguenos</h4>
+      <ul class="social-icons">
+        <li><a href="#" aria-label="Facebook de CENFOTEC Alumni"><img src="../assets/img/face-icon.png" alt=""></a></li>
+        <li><a href="#" aria-label="LinkedIn de CENFOTEC Alumni"><img src="../assets/img/link-icon.png" alt=""></a></li>
+        <li><a href="#" aria-label="Instagram de CENFOTEC Alumni"><img src="../assets/img/insta-icon.png" alt=""></a></li>
+        <li><a href="#" aria-label="YouTube de CENFOTEC Alumni"><img src="../assets/img/youtube-icon.png" alt=""></a></li>
+      </ul>
+      <p><br>© 2026 Universidad CENFOTEC. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/validation.js"></script>
+  <script src="../assets/js/session.js"></script>
+  <script src="../assets/js/seed.js"></script>
+  <script src="js/perfil.js"></script>
+
+</body>
+</html>

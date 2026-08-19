@@ -1,0 +1,55 @@
+/* gestion-de-actividades.css
+   Estilos propios de esta página. Se cargan después de styles.css y
+   app-shell.css, así que solo se ajustan detalles visuales específicos
+   de "Gestión de Actividades" sin repetir reglas ya definidas ahí. */
+
+/* Insignia de estado dentro de la tarjeta de catálogo */
+.simple-card .status-badge {
+  margin-bottom: 0.6rem;
+  display: inline-block;
+}
+
+/* El ícono de la tarjeta de catálogo va antes del badge de estado */
+.simple-card-icon + .status-badge {
+  margin-left: 0.5rem;
+}
+
+/* Enlace de acción dentro de tarjetas (catálogo y voluntariado) */
+.act-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--accent-teal);
+}
+.act-link:hover { color: var(--accent-blue); }
+.act-link span { transition: transform 0.15s ease; }
+.act-link:hover span { transform: translateX(3px); }
+
+/* Variedad de color por tarjeta del catálogo, respetando la paleta */
+.simple-card-grid .simple-card:nth-child(6n+1) .simple-card-icon { background: var(--accent-teal); }
+.simple-card-grid .simple-card:nth-child(6n+2) .simple-card-icon { background: var(--accent-blue); }
+.simple-card-grid .simple-card:nth-child(6n+3) .simple-card-icon { background: var(--accent-violet); }
+.simple-card-grid .simple-card:nth-child(6n+4) .simple-card-icon { background: var(--accent-purple); }
+.simple-card-grid .simple-card:nth-child(6n+5) .simple-card-icon { background: var(--accent-plum); }
+.simple-card-grid .simple-card:nth-child(6n+6) .simple-card-icon { background: var(--accent-pink, #C81F66); }
+
+/* Leve elevación al pasar el mouse, para dar sensación de interactividad */
+.simple-card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.simple-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Subtítulo de sección junto al h2 */
+.section-subtitle {
+  display: inline-block;
+  margin-left: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--gray-text);
+  vertical-align: middle;
+}

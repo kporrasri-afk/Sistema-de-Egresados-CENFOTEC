@@ -1,0 +1,31 @@
+/* ==========================================================================
+   GESTION-DE-TITULOS.CSS
+   Estilos específicos del módulo RF-04 (Gestión de Títulos Académicos).
+   Se carga después de styles.css y app-shell.css.
+   ========================================================================== */
+
+/* Input de egresado con datalist: reforzamos el look de "autocompletar" */
+#egresado-titulo {
+  background-image: linear-gradient(45deg, transparent 50%, var(--accent-blue) 50%),
+                     linear-gradient(135deg, var(--accent-blue) 50%, transparent 50%);
+  background-position: calc(100% - 18px) center, calc(100% - 13px) center;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+/* Resalta la fila de la tabla al pasar el mouse con un borde de acento */
+.data-table tbody tr:hover {
+  box-shadow: inset 3px 0 0 var(--module-accent, var(--accent-blue));
+}
+
+/* Columna de tipo de programa con pequeño acento de color por tipo */
+.data-table td:nth-child(2) {
+  font-weight: 700;
+  color: var(--accent-purple);
+}
+
+/* Estado "Anulado" reutiliza el tono de rechazo del shell para diferenciarlo
+   visualmente de "En trámite" (pendiente) y "Vigente" (activa). */
+.status-badge--rechazada {
+  background: var(--accent-pink, #C81F66);
+}

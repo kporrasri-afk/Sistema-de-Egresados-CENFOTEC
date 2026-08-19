@@ -1,0 +1,62 @@
+/* gestion-de-comunicados.css
+   Estilos propios de esta página, además de styles.css y app-shell.css. */
+
+.data-table td:nth-child(3) { color: var(--gray-text); }
+
+/* Layout de dos columnas: lista de comunicados a la izquierda,
+   panel de detalle del comunicado destacado a la derecha. */
+.comunicados-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.comunicado-destacado {
+  position: sticky;
+  top: 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent-pink, #C81F66);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+.comunicado-destacado h3 { font-size: 1.15rem; color: var(--navy-deep); margin: 0.75rem 0 0.6rem; }
+.comunicado-destacado-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--gray-text);
+  font-size: 0.82rem;
+  margin-bottom: 1rem;
+}
+.comunicado-destacado-meta svg { flex-shrink: 0; color: var(--accent-pink, #C81F66); }
+.comunicado-destacado p:last-child { color: var(--text-dark); font-size: 0.9rem; line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .comunicados-layout { grid-template-columns: 1fr; }
+  .comunicado-destacado { position: static; }
+}
+
+/* Realce del título dentro de la tabla de comunicados */
+.data-table td:first-child {
+  font-weight: 600;
+  color: var(--navy-deep);
+}
+
+/* Textarea de contenido con más aire para redactar */
+#contenido-comunicado {
+  min-height: 140px;
+  resize: vertical;
+}
+
+/* Insignia de estado con leve sombra para dar profundidad */
+.status-badge--activa {
+  box-shadow: var(--shadow-soft, none);
+}
+
+/* Resalta la fila al pasar el mouse, para previsualizar edición rápida */
+.data-table tbody tr:hover {
+  background: rgba(200, 31, 102, 0.06);
+}

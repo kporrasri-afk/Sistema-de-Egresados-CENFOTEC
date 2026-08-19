@@ -1,0 +1,50 @@
+/* gestion-de-mentorias.css
+   Estilos propios de esta página, además de styles.css y app-shell.css. */
+
+/* Icono por defecto de las simple-card (acento morado del módulo) */
+.simple-card-icon { background: var(--accent-purple); }
+
+/* Cada tarjeta de mentor recibe un acento distinto para diferenciar áreas
+   de experiencia a simple vista, dentro de la paleta del proyecto. */
+.simple-card-grid .simple-card:nth-child(1) .simple-card-icon { background: var(--accent-blue); }
+.simple-card-grid .simple-card:nth-child(2) .simple-card-icon { background: var(--accent-plum); }
+.simple-card-grid .simple-card:nth-child(3) .simple-card-icon { background: var(--accent-violet); }
+
+.simple-card-grid .simple-card:nth-child(1) h3 { color: var(--accent-blue); }
+.simple-card-grid .simple-card:nth-child(2) h3 { color: var(--accent-plum); }
+.simple-card-grid .simple-card:nth-child(3) h3 { color: var(--accent-violet); }
+
+.simple-card-grid .simple-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.simple-card-grid .simple-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.simple-card-grid .simple-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--accent-purple);
+}
+
+.simple-card-grid .simple-card:nth-child(1)::before { background: var(--accent-blue); }
+.simple-card-grid .simple-card:nth-child(2)::before { background: var(--accent-plum); }
+.simple-card-grid .simple-card:nth-child(3)::before { background: var(--accent-violet); }
+
+.simple-card-grid .simple-card p {
+  margin: 0.2rem 0;
+  font-size: 0.92rem;
+}
+
+/* Resalta la fila de la tabla que está actualmente en curso */
+.data-table tbody tr:has(.status-badge--activa) {
+  background: color-mix(in srgb, var(--accent-teal) 8%, transparent);
+}

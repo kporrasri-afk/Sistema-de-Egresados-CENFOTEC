@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear cuenta | CENFOTEC Alumni</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/app-shell.css">
+  <link rel="stylesheet" href="../assets/css/inicio-sesion.css">
+</head>
+<body>
+  <div class="login-shell">
+    <div class="login-box login-box--wide">
+      <a class="logo-link" href="../Pública informativa/Frontend/index.html">
+        <img src="../assets/img/LogoHorizontal-Gradiente.png" alt="CENFOTEC Alumni">
+      </a>
+
+      <div class="login-box-head">
+        <span class="icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.6 2.7-6.5 6-6.5s6 2.9 6 6.5"/><path d="M18 8v6M21 11h-6"/></svg>
+        </span>
+        <div>
+          <h1>Crear cuenta</h1>
+          <p class="login-sub">Uníte a la comunidad Alumni de CENFOTEC</p>
+        </div>
+      </div>
+
+      <form action="#" method="post" id="form-registro">
+        <p id="registro-error" class="form-feedback"></p>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="reg-nombre">Nombre completo <span class="required">*</span></label>
+            <input type="text" id="reg-nombre" name="reg-nombre" placeholder="Tu nombre completo" required>
+          </div>
+          <div class="form-field">
+            <label for="reg-apellidos">Apellidos <span class="required">*</span></label>
+            <input type="text" id="reg-apellidos" name="reg-apellidos" placeholder="Tus apellidos" required>
+          </div>
+          <div class="form-field">
+            <label for="reg-correo">Correo electrónico <span class="required">*</span></label>
+            <input type="email" id="reg-correo" name="reg-correo" placeholder="ejemplo@correo.com" required>
+          </div>
+          <div class="form-field">
+            <label for="reg-telefono">Teléfono (opcional)</label>
+            <input type="tel" id="reg-telefono" name="reg-telefono" placeholder="8 8000-0000">
+          </div>
+          <div class="form-field form-field--full">
+            <label for="reg-rol">Tipo de rol <span class="required">*</span></label>
+            <select id="reg-rol" name="reg-rol" required>
+              <option value="" selected disabled>Selecciona tu rol</option>
+              <option value="registro">Registro</option>
+              <option value="bienestar">Bienestar Estudiantil</option>
+              <option value="egresado">Egresado</option>
+            </select>
+          </div>
+
+          <div class="form-field form-field--full" id="aviso-codigo" hidden>
+            <p class="security-code-hint">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              Dependiendo del rol seleccionado, es posible que se te solicite un código de seguridad.
+            </p>
+          </div>
+
+          <div class="form-field form-field--full" id="campo-codigo" hidden>
+            <label for="reg-codigo">Código de seguridad</label>
+            <input type="text" id="reg-codigo" name="reg-codigo" placeholder="Código de 4 dígitos" maxlength="4" inputmode="numeric">
+            <span class="section-subtitle">Este campo es obligatorio para el rol seleccionado. Es 1234.</span>
+          </div>
+
+          <div class="form-field">
+            <label for="reg-password">Contraseña <span class="required">*</span></label>
+            <input type="password" id="reg-password" name="reg-password" placeholder="Crea una contraseña" required>
+          </div>
+          <div class="form-field">
+            <label for="reg-password2">Confirmar contraseña <span class="required">*</span></label>
+            <input type="password" id="reg-password2" name="reg-password2" placeholder="Confirma tu contraseña" required>
+          </div>
+        </div>
+
+        <label class="login-checkbox">
+          <input type="checkbox" id="reg-terminos" required>
+          Acepto los <a href="terminos.html">Términos y condiciones</a>
+        </label>
+        <label class="login-checkbox">
+          <input type="checkbox" id="reg-privacidad" required>
+          Acepto el <a href="privacidad.html">Aviso de privacidad</a>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Crear cuenta</button>
+        </div>
+      </form>
+
+      <p class="login-footer-link">¿Ya tenés una cuenta? <a href="pddw-2-inicio-sesion.html">Inicia sesión aquí</a></p>
+    </div>
+  </div>
+
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/validation.js"></script>
+  <script src="../assets/js/session.js"></script>
+  <script src="../assets/js/seed.js"></script>
+  <script src="js/registro.js"></script>
+</body>
+</html>

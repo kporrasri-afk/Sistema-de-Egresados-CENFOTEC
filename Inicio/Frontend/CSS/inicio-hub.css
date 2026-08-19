@@ -1,0 +1,182 @@
+/* ==========================================================================
+   INICIO-HUB.CSS
+   Estilos propios de la Página de inicio (el hub de navegación autenticado).
+   Se carga después de styles.css y app-shell.css: reutiliza sus variables y
+   componentes (.value-card, .act-card, .module-hero, .module-link-grid,
+   .empty-hint) y solo agrega lo que esta página necesita de más: las
+   tarjetas de acceso a módulos por rol y el panel de accesos rápidos /
+   próximas actividades / oportunidades / comunidades del egresado.
+   ========================================================================== */
+
+.hub-section { padding: 4.5rem 3rem; }
+.hub-section--alt { background: var(--off-white); }
+
+.hub-heading { max-width: 65ch; margin: 0 auto 2.75rem; text-align: center; }
+.hub-heading h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--text-dark); margin-bottom: 0.75rem; }
+.hub-heading p { color: var(--gray-text); }
+
+/* El nombre resaltado en el saludo del hero estándar (.module-hero). */
+.module-hero-inner .highlight-alt { color: var(--module-accent, var(--accent-violet)); }
+
+/* ---------- Tarjetas de resumen: sombra + elevación al pasar el mouse ---------- */
+.value-card--hoverable { cursor: default; transition: transform 0.15s ease, box-shadow 0.15s ease; border-radius: var(--radius-sm); }
+.value-card--hoverable:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(18,11,46,0.15); }
+
+/* ---------- Grupos de módulos por rol ---------- */
+.role-group { max-width: 1300px; margin: 0 auto 3rem; }
+.role-group:last-child { margin-bottom: 0; }
+
+.role-group-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.role-group-icon {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  color: var(--white);
+}
+.role-group-head h3 { font-family: var(--font-heading); font-size: 1.25rem; color: var(--navy-deep); }
+.role-group-head p { font-size: 0.88rem; color: var(--gray-text); }
+.role-group-icon svg {
+  width: 22px; height: 22px;
+  fill: none; stroke: var(--white); stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+.module-link-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+.module-link-card {
+  display: block;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.module-link-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.module-link-card .icon-circle {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.15rem;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+.module-link-card .icon-circle svg,
+.quick-link-card .icon-circle svg {
+  width: 19px; height: 19px;
+  fill: none; stroke: var(--white); stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.module-link-card h4 { font-size: 1.02rem; color: var(--navy-deep); margin-bottom: 0.4rem; }
+.module-link-card p { font-size: 0.85rem; color: var(--gray-text); margin-bottom: 0.9rem; }
+.module-link-card .go { font-size: 0.82rem; font-weight: 700; color: var(--accent-blue); }
+
+/* ---------- Panel de egresado: accesos rápidos + listas con datos reales ---------- */
+.egresado-dashboard {
+  max-width: 1300px;
+  margin: 0 auto 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1.15fr;
+  gap: 1.5rem;
+}
+.dashboard-panel--full { grid-column: 1 / -1; }
+
+.dashboard-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-soft);
+}
+.panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+.panel-head h3 { font-size: 1.08rem; color: var(--navy-deep); }
+
+/* Grilla de accesos rápidos chicos (mockup: 3 columnas de icono + etiqueta) */
+.quick-link-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+.quick-link-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  text-align: center;
+  padding: 1rem 0.4rem;
+  background: var(--off-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.quick-link-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-soft); border-color: var(--accent-violet); }
+.quick-link-card .icon-circle {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white);
+}
+
+/* Listas simples (próximas actividades, oportunidades destacadas, comunidades) */
+.dashboard-list-item {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.dashboard-list-item:last-child { border-bottom: none; padding-bottom: 0; }
+.dashboard-list-item h4 { font-size: 0.92rem; color: var(--navy-deep); margin-bottom: 0.2rem; }
+.dashboard-list-item p { font-size: 0.8rem; color: var(--gray-text); }
+
+.date-chip {
+  flex-shrink: 0;
+  width: 48px;
+  text-align: center;
+  background: var(--off-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0;
+}
+.date-chip .day { display: block; font-family: var(--font-heading); font-size: 1.05rem; font-weight: 800; color: var(--accent-violet); line-height: 1; }
+.date-chip .month { display: block; margin-top: 0.15rem; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gray-text); }
+
+.dashboard-list-item .list-icon {
+  flex-shrink: 0;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--off-white);
+  color: var(--accent-teal);
+}
+.dashboard-list-item .list-icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.dashboard-panel .empty-hint { padding: 1.5rem 1.25rem; }
+.dashboard-panel .empty-hint p { font-size: 0.85rem; margin-bottom: 0.9rem; }
+
+/* ---------- Teaser de actividad reciente ---------- */
+.hub-teaser-grid {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .hub-section { padding: 3rem 1.5rem; }
+  .hub-teaser-grid { grid-template-columns: 1fr 1fr; }
+  .egresado-dashboard { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .hub-teaser-grid { grid-template-columns: 1fr; }
+  .quick-link-grid { grid-template-columns: repeat(2, 1fr); }
+}

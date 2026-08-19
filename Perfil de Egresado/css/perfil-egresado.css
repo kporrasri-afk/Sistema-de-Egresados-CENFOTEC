@@ -1,0 +1,59 @@
+/* perfil-egresado.css
+   Estilos propios de esta página; el resto ya viene de styles.css y
+   app-shell.css (page-hero, page-stats, crud-form, data-table, etc.). */
+
+.section-subtitle {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--gray-text);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Grid de solo lectura para "Información personal": misma base visual que
+   el crud-form (fondo + borde de acento) pero sin inputs, para dejar claro
+   que estos datos no son editables aquí. */
+.profile-view-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  background: var(--off-white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-teal);
+  border-radius: var(--radius);
+  padding: 1.75rem 2rem;
+  margin-bottom: 3rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.profile-field-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-teal);
+  margin-bottom: 0.3rem;
+}
+
+.profile-view-grid p {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--navy-deep);
+}
+
+/* Aviso corto arriba de "Información profesional" cuando todos los
+   campos opcionales están vacíos (cuenta recién creada). */
+.profile-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(43, 147, 209, 0.08);
+  border: 1px solid rgba(43, 147, 209, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  color: var(--primary-blue);
+  margin-bottom: 1.25rem;
+}
+.profile-notice svg { flex-shrink: 0; }
