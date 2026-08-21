@@ -47,13 +47,3 @@
 .ol-link:hover { color: var(--accent-blue); }
 .ol-link span { transition: transform 0.15s ease; }
 .ol-link:hover span { transform: translateX(3px); }
-
-/* Subtítulo de sección junto al h2 */
-.section-subtitle {
-  display: inline-block;
-  margin-left: 0.6rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--gray-text);
-  vertical-align: middle;
-}

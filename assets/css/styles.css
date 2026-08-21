@@ -13,6 +13,7 @@
   --accent-violet: #6E30F2;
   --accent-blue:   #0583F2;
   --accent-teal:   #428C8C;
+  --accent-pink:   #C81F66;
 
   /* Neutro oscuro de soporte, solo para fondos grandes tipo mockup */
   --navy-deep:  #26166f;
@@ -29,6 +30,12 @@
   --font-heading: 'Poppins', 'Din Alternate Bold', 'Arial Narrow', sans-serif;
   --font-body:    'Inter', 'Circular Std', -apple-system, sans-serif;
 
+  /* Baloo 2: solo para landing, login/registro, inicio del egresado,
+     perfil y los títulos <h1> de las páginas de módulo (ver más abajo,
+     clase .font-baloo y selectores de héroes). */
+  --font-heading-baloo: 'Baloo 2', 'Arial Rounded MT Bold', Arial, sans-serif;
+  --font-body-baloo:    'Baloo 2', 'Arial Rounded MT Bold', Arial, sans-serif;
+
   --radius: 18px;
   --radius-sm: 12px;
   --shadow: 0 20px 45px rgba(18, 11, 46, 0.35);
@@ -36,10 +43,60 @@
 }
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap');
+
+/* Páginas/zonas que conservan la tipografía Baloo 2 (más redondeada):
+   landing, inicio de sesión, registro, inicio del egresado (menos
+   "Actividades y comunicados recientes"), y Mi Perfil. */
+body.font-baloo {
+  --font-heading: var(--font-heading-baloo);
+  --font-body: var(--font-body-baloo);
+}
+body.font-baloo #actividad-reciente {
+  --font-heading: 'Poppins', 'Din Alternate Bold', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', 'Circular Std', -apple-system, sans-serif;
+}
+
+/* Títulos de héroe de página (el <h1> que describe la página, ej.
+   "Comunicados", "Actividades") conservan Baloo 2 en todo el sitio,
+   aunque el resto de esa página use la tipografía original. */
+.module-hero h1,
+.page-hero h1 {
+  font-family: var(--font-heading-baloo);
+}
 
 /* ---------- Reset básico ---------- */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
+
+/* El atributo [hidden] solo esconde el elemento vía la hoja de estilos
+   del navegador (display:none de baja prioridad); cualquier regla propia
+   que le ponga display:flex/grid a ese mismo elemento (p. ej.
+   .table-actions, .header-actions) lo vuelve a mostrar. Esta regla
+   asegura que session.js (mostrarSegunRol / aplicarVisibilidadPorRol)
+   siempre pueda ocultar elementos sin importar su propio display. */
+[hidden] { display: none !important; }
+
+/* ---------- Iconos: Google Material Symbols ---------- */
+/* Uso: <span class="material-symbols-outlined">home</span>
+   El tamaño y el color se heredan del elemento contenedor (igual que
+   pasaba con los SVG en línea que reemplazan). */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: inherit;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}
 
 body {
   font-family: var(--font-body);
@@ -131,20 +188,22 @@ a { text-decoration: none; color: inherit; }
 
 /* ---------- Header ---------- */
 .site-header {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between; 
   gap: 1.5rem;
-  /* AJUSTE DE PADDING: Cambiamos 3rem por 4rem para que el logo se alinee 
+  /* AJUSTE DE PADDING: Cambiamos 3rem por 4rem para que el logo se alinee
     exactamente en la misma línea vertical donde empieza tu texto "Conecta." */
-  padding: 1.1rem 4rem; 
+  padding: 1.1rem 4rem;
   background: transparent;
-  position: absolute; 
+  position: absolute;
   top: 0;
   left: 0;
-  width: 100%;        
-  z-index: 10;     
+  width: 100%;
+  z-index: 10;
 }
+.site-header .logo { grid-column: 1; justify-self: start; }
+.site-header .main-nav { grid-column: 2; justify-self: center; }
 
 .site-header .logo img { 
   height: 54px; 
@@ -241,7 +300,13 @@ a { text-decoration: none; color: inherit; }
   margin-top: 0.5px;
 }
 .hero h1 .highlight      { color: var(--primary-blue); }
-.hero h1 .highlight-alt  { color: var(--accent-violet); }
+.highlight-alt {
+  background: linear-gradient(90deg, var(--accent-teal), var(--accent-blue), var(--accent-violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--accent-violet);
+}
 
 .hero-description {
   color: rgba(255,255,255,0.85);
@@ -323,7 +388,7 @@ a { text-decoration: none; color: inherit; }
   gap: 1.5rem;
   margin: 50px 3rem 0;
   padding: 2.1rem 2rem;
-  background: var(--navy-deep);
+  background: var(--white);
   border-radius: var(--radius);
   border: 1px solid var(--accent-violet);
   box-shadow: var(--shadow);
@@ -339,7 +404,7 @@ a { text-decoration: none; color: inherit; }
 
 .value-card img { width: 40px; height: 40px; margin: 0 auto 0.85rem; }
 .value-card h3 { font-size: 1rem; margin-bottom: 0.5rem; }
-.value-card p  { font-size: 1rem; color: rgba(255,255,255,0.7); }
+.value-card p  { font-size: 1rem; color: var(--gray-text); }
 
 .value-card--teal   h3 { color: var(--accent-teal); font-size: 1.25rem; }
 .value-card--purple  h3 { color: var(--accent-purple); font-size: 1.25rem;}
@@ -496,10 +561,11 @@ a { text-decoration: none; color: inherit; }
   justify-content: space-between;
   gap: 2rem;
   flex-wrap: wrap;
-  background: linear-gradient(120deg, var(--accent-violet) 0%, var(--accent-plum) 100%);
+  background: var(--white);
   border-radius: var(--radius);
-  color: var(--white);
+  color: var(--primary-blue);
   box-shadow: var(--shadow);
+  border: 1.5px solid var(--item-color, var(--primary-blue))
 }
 .newsletter-text { display: flex; align-items: center; gap: 1rem; }
 .newsletter-icon {
@@ -511,24 +577,24 @@ a { text-decoration: none; color: inherit; }
 }
 .newsletter-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .newsletter-text h3 { font-size: 1.15rem; margin-bottom: 0.25rem; }
-.newsletter-text p { font-size: 0.9rem; color: rgba(255,255,255,0.85); }
+.newsletter-text p { font-size: 0.9rem; color: var(--primary-dark); }
 
 .newsletter-form { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 .newsletter-form input {
   min-width: 260px;
   padding: 0.75rem 1.1rem;
   border-radius: 999px;
-  border: 1.5px solid rgba(255,255,255,0.35);
+  border: 1.5px solid var(--primary-blue);
   background: rgba(255,255,255,0.12);
   color: var(--white);
   font-family: var(--font-body);
   font-size: 0.9rem;
 }
-.newsletter-form input::placeholder { color: rgba(255,255,255,0.7); }
+.newsletter-form input::placeholder { color: var(--gray-text); }
 .newsletter-form input:focus { outline: none; border-color: var(--white); background: rgba(255,255,255,0.18); }
 .newsletter-form button {
-  background: var(--white);
-  color: var(--accent-plum);
+  background: var(--primary-blue);
+  color: var(--off-white);
 }
 
 /* ==========================================================================
@@ -666,13 +732,13 @@ a { text-decoration: none; color: inherit; }
   gap: 1.25rem;
   flex-wrap: wrap;
   padding: 1.5rem 2rem;
-  background: var(--navy-deep, #120B2E);
+  background: var(--white);
   border-top: 1px solid rgba(255,255,255,0.08);
 }
 .act-slide-info h3 {
   font-family: var(--font-heading, inherit);
   font-size: clamp(1.1rem, 2vw, 1.35rem);
-  color: var(--white, #fff);
+  color: var(--accent-blue);
   margin: 0;
   line-height: 1.25;
 }
@@ -763,7 +829,7 @@ a { text-decoration: none; color: inherit; }
 }
 .act-btn--ghost {
   background: transparent;
-  color: var(--white, #fff);
+  color: var(--accent-blue);
 }
 .act-btn--outline {
   background: transparent;
@@ -795,36 +861,70 @@ a { text-decoration: none; color: inherit; }
 
 /* ---------- Footer ---------- */
 .site-footer {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1fr;
-  gap: 2rem;
-  padding: 3rem;
-  background: var(--navy-deep);
-  color: rgba(255,255,255,0.85);
+  padding: 2rem 3rem 0;
+  background: var(--white);
+  color: var(--text-dark);
+  border-top: 1px solid var(--border);
 }
 
-.footer-brand img { height: 34px; margin-bottom: 0.75rem; }
-.footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1fr 1fr;
+  align-items: start;
+  gap: 2rem;
+  padding-bottom: 1.5rem;
+}
+
+.footer-nav-cont { margin-top: calc(0.9rem + 1.35em); }
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.footer-brand img { height: 42px; flex-shrink: 0; }
+.footer-brand-info { display: flex; flex-direction: column; gap: 0.25rem; }
+.footer-brand-info p { font-size: 0.78rem; line-height: 1.35; color: var(--navy-mid); margin: 0; }
 
 .footer-nav h4, .footer-social h4 {
-  color: var(--white);
+  color: var(--accent-violet);
   font-size: 0.9rem;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.75rem;
 }
 
-.footer-nav ul { display: flex; flex-direction: column; gap: 0.55rem; }
-.footer-nav a { font-size: 0.85rem; color: rgba(255,255,255,0.65); }
+.footer-nav ul { display: flex; flex-direction: column; gap: 0.45rem; }
+.footer-nav a { font-size: 0.85rem; color: var(---navy-mid); }
 .footer-nav a:hover { color: var(--accent-blue); }
 
-.social-icons { display: flex; gap: 0.75rem; }
-.social-icons img { width: 18px; height: 18px; }
-.social-icons a {
+.social-icons { display: flex; gap: 0.9rem; list-style: none; padding: 0; margin: 0; }
+.social-icons svg { width: 24px; height: 24px; fill: currentColor; stroke: none; }
+.social-icon {
   display: flex; align-items: center; justify-content: center;
-  width: 36px; height: 36px;
+  width: 50px; height: 45px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.1);
-  filter: brightness(0) invert(1);
+  color: var(--white);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
+.social-icon:hover { transform: translateY(-2px); }
+.social-icon--facebook  { background: var(--accent-teal); }
+.social-icon--linkedin  { background: var(--accent-blue); }
+.social-icon--instagram { background: var(--accent-pink, #C81F66); }
+.social-icon--youtube   { background: var(--accent-violet); }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--navy-mid);
+}
+.footer-legal { display: flex; gap: 1.5rem; }
+.footer-legal a { color: var(--accent-blue); }
+.footer-legal a:hover { color: var(--accent-blue); }
 /* ==========================================================================
    RESPONSIVE (RNF-02)
    ========================================================================== */
@@ -841,13 +941,17 @@ a { text-decoration: none; color: inherit; }
 
   .newsletter { margin: 2rem; padding: 1.5rem 2rem; }
 
-  .site-footer { grid-template-columns: 1fr 1fr; padding: 2.5rem 2rem; }
+  .site-footer { padding: 1.75rem 2rem 0; }
+  .footer-main { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 640px) {
-  .site-header { flex-direction: column; align-items: flex-start; padding: 1rem 1.25rem; gap: 1rem; }
-  .main-nav ul { display: none; } /* reemplazar por menú hamburguesa en una fase posterior */
-  .header-actions { width: 100%; justify-content: space-between; }
+  .site-header { grid-template-columns: 1fr auto; align-items: flex-start; padding: 1rem 1.25rem; gap: 1rem; }
+  .site-header .logo { grid-column: 1; }
+  .main-nav ul,
+  .site-header.app-header .main-nav ul { display: none !important; } /* reemplazar por menú hamburguesa en una fase posterior */
+  .site-header .main-nav { grid-column: 2; }
+  .header-actions { grid-column: 1 / -1; width: 100%; justify-content: space-between; }
 
   .hero { padding: 0; min-height: 500px; }
   .hero-text { padding: 2.5rem 1.25rem 4.5rem; }
@@ -860,7 +964,10 @@ a { text-decoration: none; color: inherit; }
   .newsletter { flex-direction: column; align-items: flex-start; margin: 1.5rem 1.25rem; padding: 1.5rem; }
   .newsletter-form input { min-width: 0; width: 100%; }
 
-  .site-footer { grid-template-columns: 1fr; padding: 2rem 1.25rem; }
+  .site-footer { padding: 1.5rem 1.25rem 0; }
+  .footer-main { grid-template-columns: 1fr; }
+  .footer-brand { flex-wrap: wrap; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
 
   .act-slide-media { aspect-ratio: 4 / 3; }
   .act-slide-footer { flex-direction: column; align-items: flex-start; padding: 1.25rem 1.5rem; }

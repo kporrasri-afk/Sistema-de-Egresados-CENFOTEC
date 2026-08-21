@@ -1,42 +1,35 @@
-// actividades.js
-// Lógica propia de la página "Gestión de Actividades": catálogo de
-// actividades, formulario de creación (Bienestar), formulario de
-// propuestas (Egresado - RD-02) y revisión de propuestas (Bienestar - RD-03).
-
-var sesion = protegerPagina("../Inicio de Sesión/pddw-2-inicio-sesion.html");
+let sesion = protegerPagina("../Inicio de Sesión/pddw-2-inicio-sesion.html");
 
 document.getElementById("header-nombre").textContent = sesion.nombreCompleto;
-var etiquetasRol = { registro: "Registro", bienestar: "Bienestar Estudiantil", egresado: "Egresado" };
+let etiquetasRol = { registro: "Registro", bienestar: "Bienestar Estudiantil", egresado: "Egresado" };
 document.getElementById("header-rol").textContent = etiquetasRol[sesion.rol];
-var iniciales = sesion.nombreCompleto.split(" ").map(function (p) { return p.charAt(0); }).slice(0, 2).join("").toUpperCase();
+let iniciales = sesion.nombreCompleto.split(" ").map(function (p) { return p.charAt(0); }).slice(0, 2).join("").toUpperCase();
 document.getElementById("header-avatar").textContent = iniciales;
 
-var URL_SALIR = "../Pública informativa/Frontend/index.html";
+let URL_SALIR = "../Pública informativa/index.html";
 
-var btnCerrarSesion = document.getElementById("btn-cerrar-sesion");
-var contenedorCatalogo = document.getElementById("catalogo-actividades");
-var formActividad = document.getElementById("form-actividad");
-var formPropuesta = document.getElementById("form-propuesta");
-var tablaPropuestas = document.getElementById("tabla-propuestas");
+let btnCerrarSesion = document.getElementById("btn-cerrar-sesion");
+let contenedorCatalogo = document.getElementById("catalogo-actividades");
+let formActividad = document.getElementById("form-actividad");
+let formPropuesta = document.getElementById("form-propuesta");
+let tablaPropuestas = document.getElementById("tabla-propuestas");
 
-// ---------- Cerrar sesión ----------
 btnCerrarSesion.addEventListener("click", function () {
   cerrarSesion();
   window.location.href = URL_SALIR;
 });
 
-// ---------- Catálogo de actividades ----------
 function renderizarCatalogo() {
-  var actividades = obtenerDatos("actividades");
+  let actividades = obtenerDatos("actividades");
   contenedorCatalogo.innerHTML = "";
 
-  for (var i = 0; i < actividades.length; i++) {
-    var actividad = actividades[i];
+  for (let i = 0; i < actividades.length; i++) {
+    let actividad = actividades[i];
 
-    var tarjeta = document.createElement("article");
+    let tarjeta = document.createElement("article");
     tarjeta.className = "simple-card";
     tarjeta.innerHTML =
-      '<span class="simple-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>' +
+      '<span class="simple-card-icon" aria-hidden="true"><span class="material-symbols-outlined" aria-hidden="true">calendar_month</span></span>' +
       '<span class="status-badge status-badge--activa">' + actividad.modalidad + "</span>" +
       "<h3>" + actividad.titulo + "</h3>" +
       "<p>" + actividad.descripcion + "</p>" +
@@ -47,20 +40,19 @@ function renderizarCatalogo() {
   }
 }
 
-// ---------- Crear actividad (Bienestar) ----------
 limpiarErrorAlEscribir(formActividad);
 
 formActividad.addEventListener("submit", function (evento) {
   evento.preventDefault();
   limpiarErroresFormulario(formActividad);
 
-  var campoTitulo = document.getElementById("titulo-actividad");
-  var campoDescripcion = document.getElementById("desc-actividad");
-  var campoFecha = document.getElementById("fecha-actividad");
-  var campoModalidad = document.getElementById("modalidad-actividad");
-  var campoPublico = document.getElementById("publico-actividad");
-  var campoDuracion = document.getElementById("duracion-actividad");
-  var formularioValido = true;
+  let campoTitulo = document.getElementById("titulo-actividad");
+  let campoDescripcion = document.getElementById("desc-actividad");
+  let campoFecha = document.getElementById("fecha-actividad");
+  let campoModalidad = document.getElementById("modalidad-actividad");
+  let campoPublico = document.getElementById("publico-actividad");
+  let campoDuracion = document.getElementById("duracion-actividad");
+  let formularioValido = true;
 
   if (esVacio(campoTitulo.value)) {
     mostrarError(campoTitulo, "Ingresá el título de la actividad.");
@@ -96,7 +88,7 @@ formActividad.addEventListener("submit", function (evento) {
     return;
   }
 
-  var actividades = obtenerDatos("actividades");
+  let actividades = obtenerDatos("actividades");
   actividades.push({
     id: generarId("act"),
     titulo: campoTitulo.value.trim(),
@@ -113,19 +105,18 @@ formActividad.addEventListener("submit", function (evento) {
   mostrarMensaje("actividad-feedback", "Actividad publicada correctamente.", "success");
 });
 
-// ---------- Proponer actividad (Egresado - RD-02) ----------
 limpiarErrorAlEscribir(formPropuesta);
 
 formPropuesta.addEventListener("submit", function (evento) {
   evento.preventDefault();
   limpiarErroresFormulario(formPropuesta);
 
-  var campoTitulo = document.getElementById("titulo-propuesta");
-  var campoDescripcion = document.getElementById("desc-propuesta");
-  var campoPublico = document.getElementById("publico-propuesta");
-  var campoModalidad = document.getElementById("modalidad-propuesta");
-  var campoDuracion = document.getElementById("duracion-propuesta");
-  var formularioValido = true;
+  let campoTitulo = document.getElementById("titulo-propuesta");
+  let campoDescripcion = document.getElementById("desc-propuesta");
+  let campoPublico = document.getElementById("publico-propuesta");
+  let campoModalidad = document.getElementById("modalidad-propuesta");
+  let campoDuracion = document.getElementById("duracion-propuesta");
+  let formularioValido = true;
 
   if (esVacio(campoTitulo.value)) {
     mostrarError(campoTitulo, "Ingresá el título de la propuesta.");
@@ -156,7 +147,7 @@ formPropuesta.addEventListener("submit", function (evento) {
     return;
   }
 
-  var propuestas = obtenerDatos("propuestasActividades");
+  let propuestas = obtenerDatos("propuestasActividades");
   propuestas.push({
     id: generarId("prop"),
     titulo: campoTitulo.value.trim(),
@@ -173,11 +164,9 @@ formPropuesta.addEventListener("submit", function (evento) {
   formPropuesta.reset();
   mostrarMensaje("propuesta-feedback", "Propuesta enviada correctamente.", "success");
 
-  // Por si la tabla de Bienestar está visible en esta misma sesión.
   renderizarPropuestas();
 });
 
-// ---------- Propuestas recibidas (Bienestar - RD-03) ----------
 function claseBadgeEstado(estado) {
   if (estado === "En revisión") {
     return "status-badge--revision";
@@ -192,17 +181,16 @@ function claseBadgeEstado(estado) {
 }
 
 function renderizarPropuestas() {
-  var propuestas = obtenerDatos("propuestasActividades");
+  let propuestas = obtenerDatos("propuestasActividades");
   tablaPropuestas.innerHTML = "";
 
-  for (var i = 0; i < propuestas.length; i++) {
-    var propuesta = propuestas[i];
+  for (let i = 0; i < propuestas.length; i++) {
+    let propuesta = propuestas[i];
 
-    // Aprobar/Rechazar solo tienen sentido si la propuesta sigue abierta.
-    var sigueAbierta = propuesta.estado === "Pendiente" || propuesta.estado === "En revisión";
-    var atributoOculto = sigueAbierta ? "" : "hidden";
+    let sigueAbierta = propuesta.estado === "Pendiente" || propuesta.estado === "En revisión";
+    let atributoOculto = sigueAbierta ? "" : "hidden";
 
-    var fila = document.createElement("tr");
+    let fila = document.createElement("tr");
     fila.innerHTML =
       "<td>" + propuesta.titulo + "</td>" +
       "<td>" + propuesta.descripcion + "</td>" +
@@ -217,15 +205,13 @@ function renderizarPropuestas() {
     tablaPropuestas.appendChild(fila);
   }
 
-  // Las celdas de acciones se crearon recién, hay que aplicarles otra
-  // vez la visibilidad según el rol activo.
   mostrarSegunRol(sesion.rol);
 }
 
 function aprobarPropuesta(id) {
-  var propuestas = obtenerDatos("propuestasActividades");
+  let propuestas = obtenerDatos("propuestasActividades");
 
-  for (var i = 0; i < propuestas.length; i++) {
+  for (let i = 0; i < propuestas.length; i++) {
     if (propuestas[i].id === id) {
       propuestas[i].estado = "Aprobada";
     }
@@ -236,10 +222,10 @@ function aprobarPropuesta(id) {
 }
 
 function rechazarPropuesta(id) {
-  var motivo = prompt("Motivo del rechazo (opcional):");
-  var propuestas = obtenerDatos("propuestasActividades");
+  let motivo = prompt("Motivo del rechazo (opcional):");
+  let propuestas = obtenerDatos("propuestasActividades");
 
-  for (var i = 0; i < propuestas.length; i++) {
+  for (let i = 0; i < propuestas.length; i++) {
     if (propuestas[i].id === id) {
       propuestas[i].estado = "Rechazada";
       propuestas[i].observaciones = motivo === null ? "" : motivo;
@@ -251,8 +237,8 @@ function rechazarPropuesta(id) {
 }
 
 tablaPropuestas.addEventListener("click", function (evento) {
-  var boton = evento.target;
-  var id = boton.getAttribute("data-id");
+  let boton = evento.target;
+  let id = boton.getAttribute("data-id");
 
   if (boton.classList.contains("action-edit")) {
     aprobarPropuesta(id);
@@ -263,6 +249,5 @@ tablaPropuestas.addEventListener("click", function (evento) {
   }
 });
 
-// ---------- Carga inicial ----------
 renderizarCatalogo();
 renderizarPropuestas();

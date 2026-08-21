@@ -2,44 +2,123 @@
    Estilos propios de esta página; el resto ya viene de styles.css y
    app-shell.css (page-hero, page-stats, crud-form, data-table, etc.). */
 
-.section-subtitle {
-  font-size: 0.85rem;
-  font-weight: 400;
-  color: var(--gray-text);
-  text-transform: none;
-  letter-spacing: normal;
+/* ---------- Badges en el hero (escuela + comunidad) ---------- */
+.profile-badges { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+.profile-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--white);
 }
+.profile-badge--escuela { background: var(--accent-teal); }
 
-/* Grid de solo lectura para "Información personal": misma base visual que
-   el crud-form (fondo + borde de acento) pero sin inputs, para dejar claro
-   que estos datos no son editables aquí. */
-.profile-view-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.5rem;
-  background: var(--off-white);
+/* ---------- Tarjetas y grillas de la página de perfil ---------- */
+.profile-page .section-title { margin-top: 0; }
+
+.profile-card {
+  background: var(--white);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--accent-teal);
   border-radius: var(--radius);
   padding: 1.75rem 2rem;
-  margin-bottom: 3rem;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 2rem;
+}
+
+.profile-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 0;
+}
+.profile-grid-2col .profile-card { margin-bottom: 2rem; }
+
+/* Cada columna es su propio flujo vertical, así una tarjeta corta
+   (p. ej. Información personal) deja su tarjeta hermana (el section
+   de "¿Querés modificar tu información?") justo debajo, sin depender
+   de la altura de la columna vecina. */
+.profile-col { display: flex; flex-direction: column; }
+.profile-col .profile-card:last-child { margin-bottom: 0; }
+
+.profile-grid-titulos-stats {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+.profile-grid-titulos-stats .profile-card { margin-bottom: 2rem; }
+
+@media (max-width: 900px) {
+  .profile-grid-2col,
+  .profile-grid-titulos-stats { grid-template-columns: 1fr; }
+}
+
+/* ---------- Información personal: foto + lista de campos ---------- */
+.profile-personal-layout {
+  display: flex;
+  gap: 1.75rem;
+  align-items: flex-start;
+}
+
+.profile-photo-wrap { position: relative; flex-shrink: 0; }
+.profile-photo {
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  background: var(--accent-violet) center / cover no-repeat;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--off-white);
   box-shadow: var(--shadow-soft);
 }
+.profile-photo-btn {
+  position: absolute;
+  right: -4px; bottom: -4px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--accent-violet);
+  color: var(--white);
+  border: 3px solid var(--white);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.profile-photo-btn:hover { background: var(--accent-plum); }
+
+.profile-field-list { display: flex; flex-direction: column; gap: 1.1rem; flex: 1; min-width: 0; }
+.profile-field-row { display: flex; align-items: flex-start; gap: 0.85rem; }
+.profile-field-icon {
+  flex-shrink: 0;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--off-white);
+  color: var(--accent-violet);
+  display: flex; align-items: center; justify-content: center;
+}
+.profile-field-icon svg { width: 17px; height: 17px; }
+.profile-field-icon--linkedin { background: var(--white); border: 1px solid var(--border); }
+.profile-field-icon--linkedin img { width: 18px; height: 18px; border-radius: 3px; object-fit: cover; }
 
 .profile-field-label {
   display: block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--accent-teal);
-  margin-bottom: 0.3rem;
-}
-
-.profile-view-grid p {
-  font-family: var(--font-heading);
+  font-size: 0.76rem;
   font-weight: 600;
+  color: var(--gray-text);
+  margin-bottom: 0.15rem;
+}
+.profile-field-row p {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.92rem;
   color: var(--navy-deep);
+  word-break: break-word;
 }
 
 /* Aviso corto arriba de "Información profesional" cuando todos los
@@ -56,4 +135,118 @@
   color: var(--primary-blue);
   margin-bottom: 1.25rem;
 }
-.profile-notice svg { flex-shrink: 0; }
+.profile-notice .material-symbols-outlined { flex-shrink: 0; }
+
+/* ---------- Sección central para elegir qué editar ---------- */
+.profile-card--edit-hub {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background: var(--off-white);
+  border: 1.5px dashed var(--border);
+  box-shadow: none;
+}
+.edit-hub-icon {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--accent-violet);
+  color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 0.25rem;
+}
+.edit-hub-icon svg { width: 20px; height: 20px; }
+.profile-card--edit-hub h3 { font-size: 1.05rem; color: var(--navy-deep); }
+.profile-card--edit-hub p { font-size: 0.85rem; color: var(--gray-text); margin-bottom: 0.5rem; }
+.edit-hub-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+/* ---------- Escuela académica: logo cuadrado ---------- */
+.profile-info-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.profile-info-logo {
+  flex-shrink: 0;
+  width: 56px; height: 56px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-teal);
+  color: var(--white);
+  font-size: 1.5rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.profile-info-fields { display: flex; flex-direction: column; gap: 0.6rem; flex: 1; min-width: 0; }
+.profile-info-fields .profile-field-label { margin-bottom: 0; }
+.profile-info-fields p { font-family: var(--font-heading); font-weight: 700; color: var(--navy-deep); }
+
+.profile-comunidad-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+.profile-comunidad-card .profile-info-card { margin-bottom: 0.5rem; }
+.profile-comunidad-card p.profile-comunidad-desc { color: var(--gray-text); font-size: 0.88rem; }
+.profile-comunidad-card .btn,
+.empty-hint .btn { align-self: flex-start; }
+
+/* ---------- Mis títulos: tarjetas horizontales ---------- */
+.titulos-carousel { display: flex; gap: 1.25rem; overflow-x: auto; padding-bottom: 0.5rem; scroll-behavior: smooth; }
+.titulo-card {
+  flex: 0 0 220px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+  background: var(--off-white);
+}
+.titulo-card-badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--accent-violet);
+  margin-bottom: 0.9rem;
+}
+.titulo-card-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--accent-blue); color: var(--white); display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem; }
+.titulo-card-icon svg { width: 19px; height: 19px; }
+.titulo-card h4 { font-size: 1rem; color: var(--navy-deep); margin-bottom: 0.75rem; }
+.titulo-card-row { margin-bottom: 0.55rem; }
+.titulo-card-row .profile-field-label { margin-bottom: 0.1rem; }
+.titulo-card-row p { font-size: 0.85rem; font-weight: 700; color: var(--navy-deep); }
+
+/* ---------- Estadísticas ---------- */
+.stats-list { display: flex; flex-direction: column; gap: 1.1rem; }
+.stat-row { display: flex; align-items: center; gap: 0.9rem; }
+.stat-row-icon {
+  flex-shrink: 0;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+}
+.stat-row-icon svg { width: 20px; height: 20px; }
+.stat-row-number { font-family: var(--font-heading); font-weight: 800; font-size: 1.3rem; color: var(--navy-deep); line-height: 1.1; }
+.stat-row-label { font-size: 0.82rem; color: var(--gray-text); }
+
+/* ---------- Actividad reciente ---------- */
+.actividad-lista { display: flex; flex-direction: column; }
+.actividad-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.actividad-item:last-child { border-bottom: none; padding-bottom: 0; }
+.actividad-item:first-child { padding-top: 0; }
+.actividad-icon {
+  flex-shrink: 0;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+}
+.actividad-icon svg { width: 17px; height: 17px; }
+.actividad-texto { flex: 1; min-width: 0; }
+.actividad-texto h4 { font-size: 0.9rem; color: var(--navy-deep); margin-bottom: 0.15rem; }
+.actividad-texto p { font-size: 0.82rem; color: var(--gray-text); }
+.actividad-fecha { flex-shrink: 0; font-size: 0.78rem; color: var(--gray-text); white-space: nowrap; }

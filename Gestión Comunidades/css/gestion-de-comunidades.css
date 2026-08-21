@@ -4,17 +4,12 @@
 /* Icono por defecto de las stat-card / simple-card (acento azul del módulo) */
 .simple-card-icon { background: var(--accent-blue); }
 
-/* Cada tarjeta de comunidad recibe un acento distinto para diferenciar áreas
-   de interés a simple vista, manteniéndose dentro de la paleta del proyecto. */
-.simple-card-grid .simple-card:nth-child(1) .simple-card-icon { background: var(--accent-violet); }
-.simple-card-grid .simple-card:nth-child(2) .simple-card-icon { background: var(--accent-pink, #C81F66); }
-.simple-card-grid .simple-card:nth-child(3) .simple-card-icon { background: var(--accent-blue); }
-.simple-card-grid .simple-card:nth-child(4) .simple-card-icon { background: var(--accent-teal); }
-
-.simple-card-grid .simple-card:nth-child(1) h3 { color: var(--accent-violet); }
-.simple-card-grid .simple-card:nth-child(2) h3 { color: var(--accent-pink, #C81F66); }
-.simple-card-grid .simple-card:nth-child(3) h3 { color: var(--accent-blue); }
-.simple-card-grid .simple-card:nth-child(4) h3 { color: var(--accent-teal); }
+/* Cada tarjeta de comunidad usa el color de marca fijo de su área
+   (--card-accent, calculado en JS con obtenerColorComunidad), no la
+   posición en la grilla: así el color de una comunidad es siempre el
+   mismo sin importar en qué orden o filtro aparezca la tarjeta. */
+.simple-card-grid .simple-card[style*="--card-accent"] .simple-card-icon { background: var(--card-accent); }
+.simple-card-grid .simple-card[style*="--card-accent"] h3 { color: var(--card-accent); }
 
 .simple-card-grid .simple-card {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -41,10 +36,7 @@
   background: var(--accent-blue);
 }
 
-.simple-card-grid .simple-card:nth-child(1)::before { background: var(--accent-violet); }
-.simple-card-grid .simple-card:nth-child(2)::before { background: var(--accent-pink, #C81F66); }
-.simple-card-grid .simple-card:nth-child(3)::before { background: var(--accent-blue); }
-.simple-card-grid .simple-card:nth-child(4)::before { background: var(--accent-teal); }
+.simple-card-grid .simple-card[style*="--card-accent"]::before { background: var(--card-accent); }
 
 /* ---------- Etiqueta de área dentro de cada tarjeta de comunidad ---------- */
 .simple-card-tag {

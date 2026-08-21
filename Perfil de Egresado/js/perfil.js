@@ -1,32 +1,23 @@
-// perfil.js
-// Logica de la pagina "Mi Perfil": protege la pagina, muestra los
-// datos personales (RF-07), permite editar la informacion profesional
-// (RF-08), lista los titulos academicos del egresado (RF-07) y muestra
-// su escuela academica y su comunidad (si tiene).
+const URL_LOGIN = "../Inicio de Sesión/pddw-2-inicio-sesion.html";
+const URL_INICIO = "../Inicio/Frontend/index.html";
+const URL_LANDING = "../Pública informativa/index.html";
 
-var URL_LOGIN = "../Inicio de Sesión/pddw-2-inicio-sesion.html";
-var URL_INICIO = "../Inicio/Frontend/index.html";
-var URL_LANDING = "../Pública informativa/Frontend/index.html";
-
-var sesion = protegerPagina(URL_LOGIN);
+const sesion = protegerPagina(URL_LOGIN);
 
 if (sesion !== null) {
 
-  // ---------- Cabecera: nombre, rol e iniciales de la persona logueada ----------
   document.getElementById("header-nombre").textContent = sesion.nombreCompleto;
-  var etiquetasRol = { registro: "Registro", bienestar: "Bienestar Estudiantil", egresado: "Egresado" };
+  const etiquetasRol = { registro: "Registro", bienestar: "Bienestar Estudiantil", egresado: "Egresado" };
   document.getElementById("header-rol").textContent = etiquetasRol[sesion.rol];
-  var iniciales = sesion.nombreCompleto.split(" ").map(function (p) { return p.charAt(0); }).slice(0, 2).join("").toUpperCase();
+  const iniciales = sesion.nombreCompleto.split(" ").map(function (p) { return p.charAt(0); }).slice(0, 2).join("").toUpperCase();
   document.getElementById("header-avatar").textContent = iniciales;
 
-  // Esta pagina es el perfil del propio egresado, no aplica a otros roles.
   if (sesion.rol !== "egresado") {
     window.location.href = URL_INICIO;
   } else {
 
-    var egresado = buscarPorId("egresados", sesion.egresadoId);
+    const egresado = buscarPorId("egresados", sesion.egresadoId);
 
-    // ---------- Información personal (RF-07, solo lectura) ----------
     if (egresado !== null) {
       document.getElementById("hero-nombre").textContent = egresado.nombreCompleto || "Mi Perfil";
       document.getElementById("perfil-identificacion").textContent = egresado.identificacion || "No especificado";
@@ -35,32 +26,67 @@ if (sesion !== null) {
       document.getElementById("perfil-fecha-registro").textContent = egresado.fechaRegistro || "No especificado";
     }
 
-    // ---------- Información profesional (RF-08, editable) ----------
-    var formPerfil = document.getElementById("form-perfil");
-    var vistaProfesional = document.getElementById("perfil-profesional-vista");
-    var avisoProfesional = document.getElementById("perfil-profesional-aviso");
-    var accionesVista = document.querySelector(".form-actions");
-    var btnEditarProfesional = document.getElementById("btn-editar-profesional");
-    var btnCancelarProfesional = document.getElementById("btn-cancelar-profesional");
+    const elFoto = document.getElementById("profile-photo");
+    const inputFoto = document.getElementById("input-foto-perfil");
+    const btnFoto = document.getElementById("btn-foto-perfil");
 
-    var campoCorreoPersonal = document.getElementById("correo-personal");
-    var campoTelefono = document.getElementById("telefono");
-    var campoEmpresa = document.getElementById("empresa");
-    var campoPuesto = document.getElementById("puesto");
-    var campoArea = document.getElementById("area");
-    var campoLinkedin = document.getElementById("linkedin");
-    var campoPortafolio = document.getElementById("portafolio");
+    function pintarFotoPerfil() {
+      const egresadoActual = buscarPorId("egresados", sesion.egresadoId);
+      if (egresadoActual !== null && egresadoActual.fotoPerfil) {
+        elFoto.style.backgroundImage = "url('" + egresadoActual.fotoPerfil + "')";
+        elFoto.textContent = "";
+      } else {
+        elFoto.style.backgroundImage = "";
+        elFoto.textContent = iniciales;
+      }
+    }
+    pintarFotoPerfil();
 
-    // Rellena la vista de solo lectura y el formulario con los datos
-    // actuales del egresado. Si algún campo opcional está vacío, se
-    // muestra un texto amigable en vez de dejarlo en blanco.
+    btnFoto.addEventListener("click", function () {
+      inputFoto.click();
+    });
+
+    inputFoto.addEventListener("change", function () {
+      const archivo = inputFoto.files[0];
+      if (!archivo) {
+        return;
+      }
+      const lector = new FileReader();
+      lector.onload = function () {
+        const egresados = obtenerDatos("egresados");
+        for (let i = 0; i < egresados.length; i++) {
+          if (egresados[i].id === sesion.egresadoId) {
+            egresados[i].fotoPerfil = lector.result;
+          }
+        }
+        guardarDatos("egresados", egresados);
+        pintarFotoPerfil();
+      };
+      lector.readAsDataURL(archivo);
+    });
+
+    const formPerfil = document.getElementById("form-perfil");
+    const vistaProfesional = document.getElementById("perfil-profesional-vista");
+    const avisoProfesional = document.getElementById("perfil-profesional-aviso");
+    const accionesVista = document.getElementById("perfil-profesional-acciones");
+    const btnEditarProfesional = document.getElementById("btn-editar-profesional");
+    const btnCancelarProfesional = document.getElementById("btn-cancelar-profesional");
+
+    const campoCorreoPersonal = document.getElementById("correo-personal");
+    const campoTelefono = document.getElementById("telefono");
+    const campoEmpresa = document.getElementById("empresa");
+    const campoPuesto = document.getElementById("puesto");
+    const campoArea = document.getElementById("area");
+    const campoLinkedin = document.getElementById("linkedin");
+    const campoPortafolio = document.getElementById("portafolio");
+
     function pintarVistaProfesional() {
-      var egresadoActual = buscarPorId("egresados", sesion.egresadoId);
+      const egresadoActual = buscarPorId("egresados", sesion.egresadoId);
       if (egresadoActual === null) {
         return;
       }
 
-      var todosVacios = esVacio(egresadoActual.empresaActual || "") &&
+      const todosVacios = esVacio(egresadoActual.empresaActual || "") &&
         esVacio(egresadoActual.puestoActual || "") &&
         esVacio(egresadoActual.areaProfesional || "") &&
         esVacio(egresadoActual.linkedin || "") &&
@@ -85,8 +111,6 @@ if (sesion !== null) {
       document.getElementById("vista-portafolio").textContent =
         egresadoActual.portafolio || "Aún no has agregado tu portafolio.";
 
-      // Vuelve a llenar el formulario para que, al abrirlo, tenga los
-      // valores guardados más recientes.
       campoCorreoPersonal.value = egresadoActual.correoPersonal || "";
       campoTelefono.value = egresadoActual.telefono || "";
       campoEmpresa.value = egresadoActual.empresaActual || "";
@@ -96,11 +120,14 @@ if (sesion !== null) {
       campoPortafolio.value = egresadoActual.portafolio || "";
     }
 
+    const tituloInfoProfesional = document.getElementById("titulo-info-profesional");
+
     function mostrarVistaProfesional() {
       pintarVistaProfesional();
       vistaProfesional.hidden = false;
       accionesVista.hidden = false;
       formPerfil.hidden = true;
+      tituloInfoProfesional.textContent = "Información profesional";
     }
 
     function mostrarFormularioProfesional() {
@@ -108,6 +135,7 @@ if (sesion !== null) {
       accionesVista.hidden = true;
       formPerfil.hidden = false;
       limpiarErroresFormulario(formPerfil);
+      tituloInfoProfesional.textContent = "Editar información profesional";
     }
 
     btnEditarProfesional.addEventListener("click", mostrarFormularioProfesional);
@@ -122,10 +150,8 @@ if (sesion !== null) {
       evento.preventDefault();
       limpiarErroresFormulario(formPerfil);
 
-      var formularioValido = true;
+      let formularioValido = true;
 
-      // Correo personal y teléfono son opcionales, pero si se llenan
-      // deben tener un formato válido.
       if (!esVacio(campoCorreoPersonal.value) && !esCorreoValido(campoCorreoPersonal.value)) {
         mostrarError(campoCorreoPersonal, "Ingresá un correo electrónico válido.");
         formularioValido = false;
@@ -140,9 +166,8 @@ if (sesion !== null) {
         return;
       }
 
-      // Actualiza al egresado dentro de la lista completa y la guarda
-      var egresados = obtenerDatos("egresados");
-      for (var i = 0; i < egresados.length; i++) {
+      const egresados = obtenerDatos("egresados");
+      for (let i = 0; i < egresados.length; i++) {
         if (egresados[i].id === sesion.egresadoId) {
           egresados[i].correoPersonal = campoCorreoPersonal.value.trim();
           egresados[i].telefono = campoTelefono.value.trim();
@@ -159,118 +184,298 @@ if (sesion !== null) {
       mostrarMensaje("perfil-feedback", "Información profesional actualizada correctamente.", "success");
     });
 
-    // Pinta la vista de solo lectura al cargar la página.
     mostrarVistaProfesional();
 
-    // ---------- Títulos académicos (RF-07, tabla, solo lectura) ----------
-    var todosLosTitulos = obtenerDatos("titulos");
-    var misTitulos = [];
-    for (var i = 0; i < todosLosTitulos.length; i++) {
+    const formPerfilPersonal = document.getElementById("form-perfil-personal");
+    const vistaPersonal = document.getElementById("perfil-personal-vista");
+    const campoPersonalNombre = document.getElementById("personal-nombre");
+    const campoPersonalCorreo = document.getElementById("personal-correo");
+    const campoPersonalIdentificacion = document.getElementById("personal-identificacion");
+
+    function pintarVistaPersonal() {
+      const egresadoActual = buscarPorId("egresados", sesion.egresadoId);
+      if (egresadoActual === null) {
+        return;
+      }
+      campoPersonalNombre.value = egresadoActual.nombreCompleto || "";
+      campoPersonalCorreo.value = egresadoActual.correo || "";
+      campoPersonalIdentificacion.value = egresadoActual.identificacion || "";
+    }
+
+    const tituloInfoPersonal = document.getElementById("titulo-info-personal");
+
+    function mostrarVistaPersonal() {
+      pintarVistaPersonal();
+      vistaPersonal.hidden = false;
+      formPerfilPersonal.hidden = true;
+      tituloInfoPersonal.textContent = "Información personal";
+    }
+
+    function mostrarFormularioPersonal() {
+      pintarVistaPersonal();
+      vistaPersonal.hidden = true;
+      formPerfilPersonal.hidden = false;
+      limpiarErroresFormulario(formPerfilPersonal);
+      tituloInfoPersonal.textContent = "Editar información personal";
+    }
+
+    document.getElementById("btn-cancelar-personal").addEventListener("click", function () {
+      limpiarErroresFormulario(formPerfilPersonal);
+      mostrarVistaPersonal();
+    });
+
+    limpiarErrorAlEscribir(formPerfilPersonal);
+
+    formPerfilPersonal.addEventListener("submit", function (evento) {
+      evento.preventDefault();
+      limpiarErroresFormulario(formPerfilPersonal);
+
+      let formularioValido = true;
+
+      if (esVacio(campoPersonalNombre.value)) {
+        mostrarError(campoPersonalNombre, "Ingresá tu nombre completo.");
+        formularioValido = false;
+      }
+
+      if (esVacio(campoPersonalCorreo.value) || !esCorreoValido(campoPersonalCorreo.value)) {
+        mostrarError(campoPersonalCorreo, "Ingresá un correo electrónico válido.");
+        formularioValido = false;
+      }
+
+      if (esVacio(campoPersonalIdentificacion.value)) {
+        mostrarError(campoPersonalIdentificacion, "Ingresá tu identificación.");
+        formularioValido = false;
+      }
+
+      if (!formularioValido) {
+        return;
+      }
+
+      const egresados = obtenerDatos("egresados");
+      for (let i = 0; i < egresados.length; i++) {
+        if (egresados[i].id === sesion.egresadoId) {
+          egresados[i].nombreCompleto = campoPersonalNombre.value.trim();
+          egresados[i].correo = campoPersonalCorreo.value.trim();
+          egresados[i].identificacion = campoPersonalIdentificacion.value.trim();
+        }
+      }
+      guardarDatos("egresados", egresados);
+
+      document.getElementById("perfil-nombre").textContent = campoPersonalNombre.value.trim();
+      document.getElementById("perfil-correo").textContent = campoPersonalCorreo.value.trim();
+      document.getElementById("perfil-identificacion").textContent = campoPersonalIdentificacion.value.trim();
+      document.getElementById("hero-nombre").textContent = campoPersonalNombre.value.trim();
+
+      mostrarVistaPersonal();
+      mostrarMensaje("perfil-personal-feedback", "Información personal actualizada correctamente.", "success");
+    });
+
+    document.getElementById("btn-hub-personal").addEventListener("click", function () {
+      mostrarFormularioPersonal();
+      document.getElementById("form-perfil-personal").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    document.getElementById("btn-hub-profesional").addEventListener("click", function () {
+      mostrarFormularioProfesional();
+      formPerfil.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    const todosLosTitulos = obtenerDatos("titulos");
+    const misTitulos = [];
+    for (let i = 0; i < todosLosTitulos.length; i++) {
       if (todosLosTitulos[i].egresadoId === sesion.egresadoId) {
         misTitulos.push(todosLosTitulos[i]);
       }
     }
 
-    var contenedorTitulos = document.getElementById("titulos-contenedor");
+    const ICONO_TITULO = 'school';
+
+    function claseEstadoTitulo(estado) {
+      if (estado === "En trámite") { return "status-badge--tramite"; }
+      if (estado === "Anulado") { return "status-badge--anulado"; }
+      return "status-badge--vigente";
+    }
+
+    const contenedorTitulos = document.getElementById("titulos-contenedor");
 
     if (misTitulos.length === 0) {
       contenedorTitulos.innerHTML =
         '<div class="empty-hint"><p>Todavía no tenés títulos académicos registrados.</p></div>';
     } else {
-      var cuerpoTabla = document.getElementById("titulos-tbody");
+      let htmlTitulos = '<div class="titulos-carousel">';
+      for (let j = 0; j < misTitulos.length; j++) {
+        const titulo = misTitulos[j];
+        const carrera = buscarPorId("carreras", titulo.carreraId);
+        const escuela = buscarPorId("escuelas", titulo.escuelaId);
 
-      for (var j = 0; j < misTitulos.length; j++) {
-        var titulo = misTitulos[j];
-        var carrera = buscarPorId("carreras", titulo.carreraId);
-        var escuela = buscarPorId("escuelas", titulo.escuelaId);
-
-        var claseEstado = "status-badge--vigente";
-        if (titulo.estado === "En trámite") {
-          claseEstado = "status-badge--tramite";
-        } else if (titulo.estado === "Anulado") {
-          claseEstado = "status-badge--anulado";
-        }
-
-        var fila = document.createElement("tr");
-        fila.innerHTML =
-          "<td>" + titulo.tipoPrograma + "</td>" +
-          "<td>" + (carrera !== null ? carrera.nombre : "-") + "</td>" +
-          "<td>" + (escuela !== null ? escuela.nombre : "-") + "</td>" +
-          "<td>" + titulo.anioGraduacion + "</td>" +
-          "<td><span class=\"status-badge " + claseEstado + "\">" + titulo.estado + "</span></td>";
-
-        cuerpoTabla.appendChild(fila);
+        htmlTitulos +=
+          '<article class="titulo-card">' +
+            '<span class="titulo-card-badge">' + titulo.tipoPrograma + '</span>' +
+            '<span class="titulo-card-icon"><span class="material-symbols-outlined" aria-hidden="true">' + ICONO_TITULO + '</span></span>' +
+            '<h4>' + (carrera !== null ? carrera.nombre : "-") + '</h4>' +
+            '<div class="titulo-card-row"><span class="profile-field-label">Escuela</span><p>' + (escuela !== null ? escuela.nombre : "-") + '</p></div>' +
+            '<div class="titulo-card-row"><span class="profile-field-label">Graduación</span><p>' + titulo.anioGraduacion + '</p></div>' +
+            '<div class="titulo-card-row"><span class="profile-field-label">Estado</span><p><span class="status-badge ' + claseEstadoTitulo(titulo.estado) + '">' + titulo.estado + '</span></p></div>' +
+          '</article>';
       }
+      htmlTitulos += '</div>';
+      contenedorTitulos.innerHTML = htmlTitulos;
     }
 
-    // ---------- Escuela académica (tarjeta con el título más reciente) ----------
-    var contenedorEscuela = document.getElementById("escuela-academica-contenedor");
+    const contenedorEscuela = document.getElementById("escuela-academica-contenedor");
+    let escuelaReciente = null;
+    let carreraReciente = null;
+    let tituloReciente = null;
 
     if (misTitulos.length === 0) {
       contenedorEscuela.innerHTML =
         '<div class="empty-hint"><p>Todavía no tenés una escuela académica asociada.</p></div>';
     } else {
-      var tituloReciente = misTitulos[0];
-      for (var k = 1; k < misTitulos.length; k++) {
+      tituloReciente = misTitulos[0];
+      for (let k = 1; k < misTitulos.length; k++) {
         if (misTitulos[k].anioGraduacion > tituloReciente.anioGraduacion) {
           tituloReciente = misTitulos[k];
         }
       }
 
-      var escuelaReciente = buscarPorId("escuelas", tituloReciente.escuelaId);
-      var carreraReciente = buscarPorId("carreras", tituloReciente.carreraId);
-
-      var claseEstadoEscuela = "status-badge--vigente";
-      if (tituloReciente.estado === "En trámite") {
-        claseEstadoEscuela = "status-badge--tramite";
-      } else if (tituloReciente.estado === "Anulado") {
-        claseEstadoEscuela = "status-badge--anulado";
-      }
+      escuelaReciente = buscarPorId("escuelas", tituloReciente.escuelaId);
+      carreraReciente = buscarPorId("carreras", tituloReciente.carreraId);
 
       contenedorEscuela.innerHTML =
-        '<div class="simple-card">' +
-          '<span class="simple-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/><path d="M9 12h.01M15 12h.01M9 8h.01M15 8h.01"/></svg></span>' +
-          '<div class="profile-view-grid" style="margin:0; border:none; box-shadow:none; padding:0; background:transparent;">' +
+        '<div class="profile-info-card">' +
+          '<span class="profile-info-logo"><span class="material-symbols-outlined" aria-hidden="true">school</span></span>' +
+          '<div class="profile-info-fields">' +
             '<div><span class="profile-field-label">Escuela</span><p>' + (escuelaReciente !== null ? escuelaReciente.nombre : "No especificado") + '</p></div>' +
             '<div><span class="profile-field-label">Carrera</span><p>' + (carreraReciente !== null ? carreraReciente.nombre : "No especificado") + '</p></div>' +
             '<div><span class="profile-field-label">Programa</span><p>' + tituloReciente.tipoPrograma + '</p></div>' +
-            '<div><span class="profile-field-label">Graduado</span><p>' + tituloReciente.anioGraduacion + '</p></div>' +
-            '<div><span class="profile-field-label">Estado</span><p><span class="status-badge ' + claseEstadoEscuela + '">' + tituloReciente.estado + '</span></p></div>' +
           '</div>' +
         '</div>';
     }
 
-    // ---------- Comunidad (fase inicial: normalmente no tiene ninguna aún) ----------
-    var contenedorComunidad = document.getElementById("comunidad-contenedor");
-    var todasLasComunidades = obtenerDatos("comunidades");
-    var miComunidad = null;
+    const contenedorComunidad = document.getElementById("comunidad-contenedor");
+    const todasLasMembresias = obtenerDatos("membresiasComunidades");
+    const misComunidades = [];
 
-    for (var m = 0; m < todasLasComunidades.length; m++) {
-      var comunidad = todasLasComunidades[m];
-      if (comunidad.miembrosIds && comunidad.miembrosIds.indexOf(sesion.egresadoId) !== -1) {
-        miComunidad = comunidad;
+    for (let m = 0; m < todasLasMembresias.length; m++) {
+      if (todasLasMembresias[m].egresadoId === sesion.egresadoId) {
+        const comunidadMembresia = buscarPorId("comunidades", todasLasMembresias[m].comunidadId);
+        if (comunidadMembresia !== null) {
+          misComunidades.push(comunidadMembresia);
+        }
       }
     }
 
-    if (miComunidad === null) {
+    if (misComunidades.length === 0) {
       contenedorComunidad.innerHTML =
         '<div class="empty-hint">' +
           '<p>Todavía no formás parte de ninguna comunidad profesional.</p>' +
           '<a href="../Gestión Comunidades/pddw-9-gestion-comunidades.html" class="btn btn-secondary">Explorar comunidades</a>' +
         '</div>';
     } else {
-      contenedorComunidad.innerHTML =
-        '<div class="simple-card">' +
-          '<span class="simple-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 5 18.5V20"/><circle cx="9.5" cy="8.5" r="3.5"/><path d="M19 20v-1.5a3.5 3.5 0 0 0-2.5-3.36"/><path d="M14 5.13a3.5 3.5 0 0 1 0 6.74"/></svg></span>' +
-          '<h3>' + miComunidad.nombre + '</h3>' +
-          '<p>' + miComunidad.descripcion + '</p>' +
-          '<a href="../Gestión Comunidades/pddw-9-gestion-comunidades.html" class="btn btn-primary">Ver comunidad</a>' +
+      let htmlComunidades = "";
+      for (let n = 0; n < misComunidades.length; n++) {
+        let colorComunidad = obtenerColorComunidad(misComunidades[n].area);
+        htmlComunidades +=
+          '<div class="profile-comunidad-card">' +
+            '<div class="profile-info-card">' +
+              '<span class="profile-info-logo" style="background:' + colorComunidad + '"><span class="material-symbols-outlined" aria-hidden="true">groups</span></span>' +
+              '<div class="profile-info-fields"><div><span class="profile-field-label">Comunidad</span><p>' + misComunidades[n].nombre + '</p></div></div>' +
+            '</div>' +
+            '<p class="profile-comunidad-desc">' + misComunidades[n].descripcion + '</p>' +
+            '<a href="../Gestión Comunidades/pddw-9-gestion-comunidades.html" class="btn btn-primary">Ver comunidad</a>' +
+          '</div>';
+      }
+      contenedorComunidad.innerHTML = htmlComunidades;
+    }
+
+    const contenedorBadges = document.getElementById("profile-badges");
+    let htmlBadges = "";
+    if (escuelaReciente !== null) {
+      htmlBadges +=
+        '<span class="profile-badge profile-badge--escuela"><span class="material-symbols-outlined" aria-hidden="true">school</span>' + escuelaReciente.nombre + '</span>';
+    }
+    if (misComunidades.length > 0) {
+      htmlBadges +=
+        '<span class="profile-badge" style="background:' + obtenerColorComunidad(misComunidades[0].area) + '"><span class="material-symbols-outlined" aria-hidden="true">group</span>Comunidad: ' + misComunidades[0].nombre + '</span>';
+    }
+    contenedorBadges.innerHTML = htmlBadges;
+
+    const misMentorias = obtenerDatos("mentorias").filter(function (men) {
+      return men.egresadoId === sesion.egresadoId;
+    });
+
+    document.getElementById("estadisticas-contenedor").innerHTML =
+      '<div class="stats-list">' +
+        '<div class="stat-row"><span class="stat-row-icon" style="background:var(--accent-violet)"><span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span></span><div><span class="stat-row-number">' + misTitulos.length + '</span><span class="stat-row-label"> Títulos</span></div></div>' +
+        '<div class="stat-row"><span class="stat-row-icon" style="background:var(--accent-blue)"><span class="material-symbols-outlined" aria-hidden="true">forum</span></span><div><span class="stat-row-number">' + misMentorias.length + '</span><span class="stat-row-label"> Mentorías</span></div></div>' +
+        '<div class="stat-row"><span class="stat-row-icon" style="background:var(--accent-teal)"><span class="material-symbols-outlined" aria-hidden="true">group</span></span><div><span class="stat-row-number">' + misComunidades.length + '</span><span class="stat-row-label"> Comunidades</span></div></div>' +
+      '</div>';
+
+    const eventosActividad = [];
+
+    for (let t = 0; t < misTitulos.length; t++) {
+      const carreraEvento = buscarPorId("carreras", misTitulos[t].carreraId);
+      eventosActividad.push({
+        icono: 'workspace_premium',
+        color: "var(--accent-violet)",
+        titulo: "Título registrado: " + misTitulos[t].tipoPrograma + (carreraEvento !== null ? " en " + carreraEvento.nombre : ""),
+        detalle: "Graduación " + misTitulos[t].anioGraduacion + " · " + misTitulos[t].estado,
+        fecha: misTitulos[t].anioGraduacion + "-01-01"
+      });
+    }
+
+    for (let c = 0; c < misComunidades.length; c++) {
+      eventosActividad.push({
+        icono: 'group',
+        color: "var(--accent-teal)",
+        titulo: "Te uniste a la comunidad " + misComunidades[c].nombre,
+        detalle: misComunidades[c].area,
+        fecha: null
+      });
+    }
+
+    for (let mm = 0; mm < misMentorias.length; mm++) {
+      const mentor = buscarPorId("mentores", misMentorias[mm].mentorId);
+      const egresadoMentor = mentor !== null ? buscarPorId("egresados", mentor.egresadoId) : null;
+      eventosActividad.push({
+        icono: 'forum',
+        color: "var(--accent-blue)",
+        titulo: "Mentoría " + misMentorias[mm].estado.toLowerCase() + ": " + misMentorias[mm].tema,
+        detalle: egresadoMentor !== null ? "Con " + egresadoMentor.nombreCompleto : "",
+        fecha: misMentorias[mm].fechaInicio
+      });
+    }
+
+    eventosActividad.sort(function (a, b) {
+      if (a.fecha === null) { return 1; }
+      if (b.fecha === null) { return -1; }
+      return a.fecha < b.fecha ? 1 : -1;
+    });
+
+    const contenedorActividad = document.getElementById("actividad-contenedor");
+    if (eventosActividad.length === 0) {
+      contenedorActividad.innerHTML =
+        '<div class="empty-hint">' +
+          '<p>Todavía no tenés actividad reciente registrada.</p>' +
+          '<a href="../Gestión de Actividades/pddw-8-gestion-actividades.html" class="btn btn-secondary">Explorar actividades</a>' +
         '</div>';
+    } else {
+      let htmlActividad = '<div class="actividad-lista">';
+      const eventosAMostrar = eventosActividad.slice(0, 6);
+      for (let e = 0; e < eventosAMostrar.length; e++) {
+        const evento = eventosAMostrar[e];
+        htmlActividad +=
+          '<div class="actividad-item">' +
+            '<span class="actividad-icon" style="background:' + evento.color + '"><span class="material-symbols-outlined" aria-hidden="true">' + evento.icono + '</span></span>' +
+            '<div class="actividad-texto"><h4>' + evento.titulo + '</h4><p>' + evento.detalle + '</p></div>' +
+            (evento.fecha !== null ? '<span class="actividad-fecha">' + evento.fecha + '</span>' : '') +
+          '</div>';
+      }
+      htmlActividad += '</div>';
+      contenedorActividad.innerHTML = htmlActividad;
     }
   }
 }
 
-// ---------- Cerrar sesión ----------
 document.getElementById("btn-cerrar-sesion").addEventListener("click", function () {
   cerrarSesion();
   window.location.href = URL_LANDING;

@@ -7,17 +7,18 @@
   <link rel="stylesheet" href="../assets/css/styles.css">
   <link rel="stylesheet" href="../assets/css/app-shell.css">
   <link rel="stylesheet" href="../assets/css/inicio-sesion.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap">
 </head>
 <body>
   <div class="login-shell">
     <div class="login-box login-box--wide">
-      <a class="logo-link" href="../Pública informativa/Frontend/index.html">
-        <img src="../assets/img/LogoHorizontal-Gradiente.png" alt="CENFOTEC Alumni">
+      <a class="logo-link" href="../Pública informativa/index.html">
+        <img src="../assets/img/cenfotec alumni2.png" alt="CENFOTEC Alumni">
       </a>
 
       <div class="login-box-head">
         <span class="icon-circle" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.6 2.7-6.5 6-6.5s6 2.9 6 6.5"/><path d="M18 8v6M21 11h-6"/></svg>
+          <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
         </span>
         <div>
           <h1>Crear cuenta</h1>
@@ -56,7 +57,7 @@
 
           <div class="form-field form-field--full" id="aviso-codigo" hidden>
             <p class="security-code-hint">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              <span class="material-symbols-outlined" aria-hidden="true">info</span>
               Dependiendo del rol seleccionado, es posible que se te solicite un código de seguridad.
             </p>
           </div>
@@ -64,7 +65,6 @@
           <div class="form-field form-field--full" id="campo-codigo" hidden>
             <label for="reg-codigo">Código de seguridad</label>
             <input type="text" id="reg-codigo" name="reg-codigo" placeholder="Código de 4 dígitos" maxlength="4" inputmode="numeric">
-            <span class="section-subtitle">Este campo es obligatorio para el rol seleccionado. Es 1234.</span>
           </div>
 
           <div class="form-field">

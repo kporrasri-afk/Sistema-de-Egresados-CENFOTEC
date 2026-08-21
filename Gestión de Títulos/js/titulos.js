@@ -1,50 +1,39 @@
-// titulos.js
-// Lógica propia de la página "Gestión de Títulos Académicos" (RF-04):
-// listar, crear, editar y eliminar títulos usando Local Storage.
-
-var sesion = protegerPagina("../Inicio de Sesión/pddw-2-inicio-sesion.html");
+let sesion = protegerPagina("../Inicio de Sesión/pddw-2-inicio-sesion.html");
 
 document.getElementById("header-nombre").textContent = sesion.nombreCompleto;
-var etiquetasRol = { registro: "Registro", bienestar: "Bienestar Estudiantil", egresado: "Egresado" };
+let etiquetasRol = { registro: "Registro", bienestar: "Bienestar Estudiantil", egresado: "Egresado" };
 document.getElementById("header-rol").textContent = etiquetasRol[sesion.rol];
-var iniciales = sesion.nombreCompleto.split(" ").map(function (p) { return p.charAt(0); }).slice(0, 2).join("").toUpperCase();
+let iniciales = sesion.nombreCompleto.split(" ").map(function (p) { return p.charAt(0); }).slice(0, 2).join("").toUpperCase();
 document.getElementById("header-avatar").textContent = iniciales;
 
-var URL_SALIR = "../Pública informativa/Frontend/index.html";
+let URL_SALIR = "../Pública informativa/index.html";
 
-var btnCerrarSesion = document.getElementById("btn-cerrar-sesion");
-var formTitulo = document.getElementById("form-titulo");
-var campoEgresado = document.getElementById("egresado-titulo");
-var listaEgresados = document.getElementById("lista-egresados");
-var selectCarrera = document.getElementById("carrera-titulo");
-var selectEscuela = document.getElementById("escuela-titulo");
-var cuerpoTabla = document.getElementById("tabla-titulos");
-var tituloForm = document.getElementById("titulo-form-titulo");
-var btnGuardar = document.getElementById("btn-guardar-titulo");
+let btnCerrarSesion = document.getElementById("btn-cerrar-sesion");
+let formTitulo = document.getElementById("form-titulo");
+let campoEgresado = document.getElementById("egresado-titulo");
+let listaEgresados = document.getElementById("lista-egresados");
+let selectCarrera = document.getElementById("carrera-titulo");
+let selectEscuela = document.getElementById("escuela-titulo");
+let cuerpoTabla = document.getElementById("tabla-titulos");
+let tituloForm = document.getElementById("titulo-form-titulo");
+let btnGuardar = document.getElementById("btn-guardar-titulo");
 
-// Guarda el id del título que se está editando. Si es null, el
-// formulario está en modo "agregar nuevo título".
-var idEnEdicion = null;
+let idEnEdicion = null;
 
-// Relaciona el nombre completo de cada egresado con su id, para poder
-// buscar el id correcto cuando el usuario escribe/selecciona un nombre
-// en el campo de texto con datalist.
-var mapaEgresados = {};
+let mapaEgresados = {};
 
-// ---------- Cerrar sesión ----------
 btnCerrarSesion.addEventListener("click", function () {
   cerrarSesion();
   window.location.href = URL_SALIR;
 });
 
-// ---------- Poblar el datalist de egresados ----------
 function cargarOpcionesEgresado() {
-  var egresados = obtenerDatos("egresados");
+  let egresados = obtenerDatos("egresados");
   mapaEgresados = {};
   listaEgresados.innerHTML = "";
 
-  for (var i = 0; i < egresados.length; i++) {
-    var opcion = document.createElement("option");
+  for (let i = 0; i < egresados.length; i++) {
+    let opcion = document.createElement("option");
     opcion.value = egresados[i].nombreCompleto;
     listaEgresados.appendChild(opcion);
 
@@ -52,33 +41,30 @@ function cargarOpcionesEgresado() {
   }
 }
 
-// ---------- Poblar el select de carreras ----------
 function cargarOpcionesCarrera() {
-  var carreras = obtenerDatos("carreras");
+  let carreras = obtenerDatos("carreras");
   selectCarrera.innerHTML = '<option value="" disabled selected>Selecciona una carrera</option>';
 
-  for (var i = 0; i < carreras.length; i++) {
-    var opcion = document.createElement("option");
+  for (let i = 0; i < carreras.length; i++) {
+    let opcion = document.createElement("option");
     opcion.value = carreras[i].id;
     opcion.textContent = carreras[i].nombre;
     selectCarrera.appendChild(opcion);
   }
 }
 
-// ---------- Poblar el select de escuelas ----------
 function cargarOpcionesEscuela() {
-  var escuelas = obtenerDatos("escuelas");
+  let escuelas = obtenerDatos("escuelas");
   selectEscuela.innerHTML = '<option value="" disabled selected>Selecciona una escuela</option>';
 
-  for (var i = 0; i < escuelas.length; i++) {
-    var opcion = document.createElement("option");
+  for (let i = 0; i < escuelas.length; i++) {
+    let opcion = document.createElement("option");
     opcion.value = escuelas[i].id;
     opcion.textContent = escuelas[i].nombre;
     selectEscuela.appendChild(opcion);
   }
 }
 
-// ---------- Devuelve la clase del badge según el estado del título ----------
 function claseEstado(estado) {
   if (estado === "Vigente") {
     return "status-badge--activa";
@@ -89,24 +75,23 @@ function claseEstado(estado) {
   return "status-badge--rechazada";
 }
 
-// ---------- Renderizar la tabla de títulos ----------
 function renderizarTabla() {
-  var titulos = obtenerDatos("titulos");
+  let titulos = obtenerDatos("titulos");
   cuerpoTabla.innerHTML = "";
 
-  for (var i = 0; i < titulos.length; i++) {
-    var titulo = titulos[i];
+  for (let i = 0; i < titulos.length; i++) {
+    let titulo = titulos[i];
 
-    var egresado = buscarPorId("egresados", titulo.egresadoId);
-    var nombreEgresado = egresado === null ? "Sin egresado" : egresado.nombreCompleto;
+    let egresado = buscarPorId("egresados", titulo.egresadoId);
+    let nombreEgresado = egresado === null ? "Sin egresado" : egresado.nombreCompleto;
 
-    var carrera = buscarPorId("carreras", titulo.carreraId);
-    var nombreCarrera = carrera === null ? "Sin carrera" : carrera.nombre;
+    let carrera = buscarPorId("carreras", titulo.carreraId);
+    let nombreCarrera = carrera === null ? "Sin carrera" : carrera.nombre;
 
-    var escuela = buscarPorId("escuelas", titulo.escuelaId);
-    var nombreEscuela = escuela === null ? "Sin escuela" : escuela.nombre;
+    let escuela = buscarPorId("escuelas", titulo.escuelaId);
+    let nombreEscuela = escuela === null ? "Sin escuela" : escuela.nombre;
 
-    var fila = document.createElement("tr");
+    let fila = document.createElement("tr");
     fila.innerHTML =
       "<td>" + nombreEgresado + "</td>" +
       "<td>" + titulo.tipoPrograma + "</td>" +
@@ -123,7 +108,6 @@ function renderizarTabla() {
   }
 }
 
-// ---------- Volver al modo "agregar" ----------
 function volverAModoAgregar() {
   idEnEdicion = null;
   formTitulo.reset();
@@ -131,20 +115,19 @@ function volverAModoAgregar() {
   btnGuardar.textContent = "Guardar título";
 }
 
-// ---------- Agregar / editar título ----------
 limpiarErrorAlEscribir(formTitulo);
 
 formTitulo.addEventListener("submit", function (evento) {
   evento.preventDefault();
   limpiarErroresFormulario(formTitulo);
 
-  var campoTipo = document.getElementById("tipo-programa");
-  var campoAnio = document.getElementById("anio-graduacion");
-  var campoEstado = document.getElementById("estado-titulo");
-  var formularioValido = true;
+  let campoTipo = document.getElementById("tipo-programa");
+  let campoAnio = document.getElementById("anio-graduacion");
+  let campoEstado = document.getElementById("estado-titulo");
+  let formularioValido = true;
 
-  var nombreEgresado = campoEgresado.value.trim();
-  var idEgresado = mapaEgresados[nombreEgresado];
+  let nombreEgresado = campoEgresado.value.trim();
+  let idEgresado = mapaEgresados[nombreEgresado];
 
   if (esVacio(campoEgresado.value) || idEgresado === undefined) {
     mostrarError(campoEgresado, "Seleccioná un egresado válido de la lista.");
@@ -166,7 +149,7 @@ formTitulo.addEventListener("submit", function (evento) {
     formularioValido = false;
   }
 
-  var anioActual = new Date().getFullYear();
+  let anioActual = new Date().getFullYear();
   if (!esNumeroValido(campoAnio.value) || Number(campoAnio.value) < 1980 || Number(campoAnio.value) > anioActual) {
     mostrarError(campoAnio, "Ingresá un año de graduación válido entre 1980 y " + anioActual + ".");
     formularioValido = false;
@@ -181,10 +164,10 @@ formTitulo.addEventListener("submit", function (evento) {
     return;
   }
 
-  var titulos = obtenerDatos("titulos");
+  let titulos = obtenerDatos("titulos");
 
   if (idEnEdicion === null) {
-    // Modo agregar: creamos un título nuevo.
+    
     titulos.push({
       id: generarId("tit"),
       egresadoId: idEgresado,
@@ -199,8 +182,8 @@ formTitulo.addEventListener("submit", function (evento) {
     formTitulo.reset();
     mostrarMensaje("titulo-feedback", "Título registrado correctamente.", "success");
   } else {
-    // Modo edición: actualizamos el título existente.
-    for (var i = 0; i < titulos.length; i++) {
+    
+    for (let i = 0; i < titulos.length; i++) {
       if (titulos[i].id === idEnEdicion) {
         titulos[i].egresadoId = idEgresado;
         titulos[i].tipoPrograma = campoTipo.value;
@@ -217,19 +200,18 @@ formTitulo.addEventListener("submit", function (evento) {
   }
 });
 
-// ---------- Editar / eliminar (clic en botones de la tabla) ----------
 cuerpoTabla.addEventListener("click", function (evento) {
-  var boton = evento.target;
+  let boton = evento.target;
 
   if (boton.classList.contains("action-edit")) {
-    var id = boton.getAttribute("data-id");
-    var titulo = buscarPorId("titulos", id);
+    let id = boton.getAttribute("data-id");
+    let titulo = buscarPorId("titulos", id);
 
     if (titulo === null) {
       return;
     }
 
-    var egresado = buscarPorId("egresados", titulo.egresadoId);
+    let egresado = buscarPorId("egresados", titulo.egresadoId);
 
     idEnEdicion = titulo.id;
     campoEgresado.value = egresado === null ? "" : egresado.nombreCompleto;
@@ -245,14 +227,13 @@ cuerpoTabla.addEventListener("click", function (evento) {
   }
 
   if (boton.classList.contains("action-delete")) {
-    var idEliminar = boton.getAttribute("data-id");
-    var confirmacion = confirm("¿Seguro que querés eliminar este título?");
+    let idEliminar = boton.getAttribute("data-id");
+    let confirmacion = confirm("¿Seguro que querés eliminar este título?");
 
     if (confirmacion) {
       eliminarPorId("titulos", idEliminar);
       renderizarTabla();
 
-      // Si se elimina el título que se estaba editando, volvemos al modo agregar.
       if (idEnEdicion === idEliminar) {
         volverAModoAgregar();
       }
@@ -260,7 +241,6 @@ cuerpoTabla.addEventListener("click", function (evento) {
   }
 });
 
-// ---------- Carga inicial ----------
 cargarOpcionesEgresado();
 cargarOpcionesCarrera();
 cargarOpcionesEscuela();

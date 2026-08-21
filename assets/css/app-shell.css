@@ -31,12 +31,17 @@
   padding-bottom: 4px;
   border-bottom: 2px solid transparent;
 }
-.site-header.app-header .main-nav a svg {
+.site-header.app-header .main-nav a svg,
+.site-header.app-header .main-nav a .material-symbols-outlined {
   width: 17px; height: 17px;
   fill: none; stroke: currentColor; stroke-width: 1.8;
   stroke-linecap: round; stroke-linejoin: round;
   color: var(--gray-text);
   flex-shrink: 0;
+}
+.site-header.app-header .main-nav a .material-symbols-outlined {
+  font-size: 18px;
+  width: auto; height: auto;
 }
 .site-header.app-header .main-nav a:hover,
 .site-header.app-header .main-nav a.active {
@@ -44,7 +49,9 @@
   border-bottom-color: var(--accent-violet);
 }
 .site-header.app-header .main-nav a:hover svg,
-.site-header.app-header .main-nav a.active svg { color: var(--accent-violet); }
+.site-header.app-header .main-nav a.active svg,
+.site-header.app-header .main-nav a:hover .material-symbols-outlined,
+.site-header.app-header .main-nav a.active .material-symbols-outlined { color: var(--accent-violet); }
 
 .site-header.app-header .btn-outline {
   border-color: var(--accent-purple);
@@ -472,8 +479,7 @@
   color: var(--accent-violet);
   margin-bottom: 1.1rem;
 }
-.security-code-hint svg { flex-shrink: 0; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.section-subtitle { display: block; margin-top: 0.35rem; font-size: 0.78rem; font-weight: 500; color: var(--gray-text); }
+.security-code-hint .material-symbols-outlined { flex-shrink: 0; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {

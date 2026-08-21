@@ -1,42 +1,34 @@
-// mentorias.js
-// Lógica de la página "Gestión de Mentorías" (RF-18 a RF-22): muestra los
-// mentores disponibles, permite que un egresado solicite una mentoría y
-// que Bienestar Estudiantil las asigne y les dé seguimiento.
-
-var sesion = protegerPagina("../Inicio de Sesión/pddw-2-inicio-sesion.html");
+let sesion = protegerPagina("../Inicio de Sesión/pddw-2-inicio-sesion.html");
 
 document.getElementById("header-nombre").textContent = sesion.nombreCompleto;
-var etiquetasRol = { registro: "Registro", bienestar: "Bienestar Estudiantil", egresado: "Egresado" };
+let etiquetasRol = { registro: "Registro", bienestar: "Bienestar Estudiantil", egresado: "Egresado" };
 document.getElementById("header-rol").textContent = etiquetasRol[sesion.rol];
-var iniciales = sesion.nombreCompleto.split(" ").map(function (p) { return p.charAt(0); }).slice(0, 2).join("").toUpperCase();
+let iniciales = sesion.nombreCompleto.split(" ").map(function (p) { return p.charAt(0); }).slice(0, 2).join("").toUpperCase();
 document.getElementById("header-avatar").textContent = iniciales;
 
-var URL_SALIR = "../Pública informativa/Frontend/index.html";
+let URL_SALIR = "../Pública informativa/index.html";
 
-var btnCerrarSesion = document.getElementById("btn-cerrar-sesion");
+let btnCerrarSesion = document.getElementById("btn-cerrar-sesion");
 
-var gridMentores = document.getElementById("grid-mentores-disponibles");
+let gridMentores = document.getElementById("grid-mentores-disponibles");
 
-var formSolicitar = document.getElementById("form-solicitar-mentoria");
-var selectOportunidad = document.getElementById("oportunidad-mentoria");
-var campoObjetivo = document.getElementById("objetivo-mentoria");
-var campoComentarios = document.getElementById("comentarios-mentoria");
+let formSolicitar = document.getElementById("form-solicitar-mentoria");
+let selectOportunidad = document.getElementById("oportunidad-mentoria");
+let campoObjetivo = document.getElementById("objetivo-mentoria");
+let campoComentarios = document.getElementById("comentarios-mentoria");
 
-var formAsignar = document.getElementById("form-asignar-mentoria");
-var selectMentorAsignar = document.getElementById("mentor-asignar");
-var selectEgresadoAsignar = document.getElementById("egresado-solicitante");
-var campoFechaInicio = document.getElementById("fecha-inicio-mentoria");
-var campoFechaFin = document.getElementById("fecha-fin-mentoria");
-var selectEstadoAsignar = document.getElementById("estado-mentoria");
-var btnGuardarAsignacion = document.getElementById("btn-guardar-asignacion");
+let formAsignar = document.getElementById("form-asignar-mentoria");
+let selectMentorAsignar = document.getElementById("mentor-asignar");
+let selectEgresadoAsignar = document.getElementById("egresado-solicitante");
+let campoFechaInicio = document.getElementById("fecha-inicio-mentoria");
+let campoFechaFin = document.getElementById("fecha-fin-mentoria");
+let selectEstadoAsignar = document.getElementById("estado-mentoria");
+let btnGuardarAsignacion = document.getElementById("btn-guardar-asignacion");
 
-var cuerpoTabla = document.getElementById("tabla-mentorias");
+let cuerpoTabla = document.getElementById("tabla-mentorias");
 
-// Guarda el id de la mentoría que se está editando desde la tabla.
-// Si es null, el formulario de "Asignar mentorías" está en modo "nueva".
-var idEnEdicion = null;
+let idEnEdicion = null;
 
-// ---------- Cerrar sesión ----------
 if (btnCerrarSesion) {
   btnCerrarSesion.addEventListener("click", function () {
     cerrarSesion();
@@ -44,20 +36,19 @@ if (btnCerrarSesion) {
   });
 }
 
-// ---------- Mentores disponibles ----------
 function renderizarMentores() {
-  var mentores = obtenerDatos("mentores");
+  let mentores = obtenerDatos("mentores");
   gridMentores.innerHTML = "";
 
-  for (var i = 0; i < mentores.length; i++) {
-    var mentor = mentores[i];
-    var egresado = buscarPorId("egresados", mentor.egresadoId);
-    var nombreMentor = egresado === null ? "Mentor sin datos" : egresado.nombreCompleto;
+  for (let i = 0; i < mentores.length; i++) {
+    let mentor = mentores[i];
+    let egresado = buscarPorId("egresados", mentor.egresadoId);
+    let nombreMentor = egresado === null ? "Mentor sin datos" : egresado.nombreCompleto;
 
-    var tarjeta = document.createElement("article");
+    let tarjeta = document.createElement("article");
     tarjeta.className = "simple-card";
     tarjeta.innerHTML =
-      '<span class="simple-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span>' +
+      '<span class="simple-card-icon" aria-hidden="true"><span class="material-symbols-outlined" aria-hidden="true">person</span></span>' +
       "<h3>" + nombreMentor + "</h3>" +
       "<p><strong>Área:</strong> " + mentor.areaExperiencia + "</p>" +
       "<p><strong>Especialidades:</strong> " + mentor.especialidades + "</p>" +
@@ -68,59 +59,55 @@ function renderizarMentores() {
   }
 }
 
-// ---------- Poblar los selects de mentores (solicitud y asignación) ----------
 function cargarOpcionesMentores() {
-  var mentores = obtenerDatos("mentores");
+  let mentores = obtenerDatos("mentores");
 
   selectOportunidad.innerHTML = '<option value="">Seleccione un mentor / área</option>';
   selectMentorAsignar.innerHTML = '<option value="">Seleccione un mentor</option>';
 
-  for (var i = 0; i < mentores.length; i++) {
-    var mentor = mentores[i];
-    var egresado = buscarPorId("egresados", mentor.egresadoId);
-    var nombreMentor = egresado === null ? "Mentor sin datos" : egresado.nombreCompleto;
-    var etiqueta = nombreMentor + " — " + mentor.areaExperiencia;
+  for (let i = 0; i < mentores.length; i++) {
+    let mentor = mentores[i];
+    let egresado = buscarPorId("egresados", mentor.egresadoId);
+    let nombreMentor = egresado === null ? "Mentor sin datos" : egresado.nombreCompleto;
+    let etiqueta = nombreMentor + " — " + mentor.areaExperiencia;
 
-    var opcionSolicitar = document.createElement("option");
+    let opcionSolicitar = document.createElement("option");
     opcionSolicitar.value = mentor.id;
     opcionSolicitar.textContent = etiqueta;
     selectOportunidad.appendChild(opcionSolicitar);
 
-    var opcionAsignar = document.createElement("option");
+    let opcionAsignar = document.createElement("option");
     opcionAsignar.value = mentor.id;
     opcionAsignar.textContent = etiqueta;
     selectMentorAsignar.appendChild(opcionAsignar);
   }
 }
 
-// ---------- Poblar el select de egresados (asignación) ----------
 function cargarOpcionesEgresados() {
-  var egresados = obtenerDatos("egresados");
+  let egresados = obtenerDatos("egresados");
 
   selectEgresadoAsignar.innerHTML = '<option value="">Seleccione un egresado</option>';
 
-  for (var i = 0; i < egresados.length; i++) {
-    var opcion = document.createElement("option");
+  for (let i = 0; i < egresados.length; i++) {
+    let opcion = document.createElement("option");
     opcion.value = egresados[i].id;
     opcion.textContent = egresados[i].nombreCompleto;
     selectEgresadoAsignar.appendChild(opcion);
   }
 }
 
-// Devuelve el nombre real del mentor (a partir del egresado asociado)
 function obtenerNombreMentor(mentorId) {
-  var mentor = buscarPorId("mentores", mentorId);
+  let mentor = buscarPorId("mentores", mentorId);
   if (mentor === null) {
     return "Sin datos";
   }
 
-  var egresado = buscarPorId("egresados", mentor.egresadoId);
+  let egresado = buscarPorId("egresados", mentor.egresadoId);
   return egresado === null ? "Sin datos" : egresado.nombreCompleto;
 }
 
-// Arma el "chip" de estado según su valor
 function obtenerEtiquetaEstado(estado) {
-  var clase = "status-badge--pendiente";
+  let clase = "status-badge--pendiente";
 
   if (estado === "Activa") {
     clase = "status-badge--activa";
@@ -135,18 +122,17 @@ function obtenerEtiquetaEstado(estado) {
   return '<span class="status-badge ' + clase + '">' + estado + "</span>";
 }
 
-// ---------- Tabla de mentorías registradas (RF-21, RF-22) ----------
 function renderizarTablaMentorias() {
-  var mentorias = obtenerDatos("mentorias");
+  let mentorias = obtenerDatos("mentorias");
   cuerpoTabla.innerHTML = "";
 
-  for (var i = 0; i < mentorias.length; i++) {
-    var mentoria = mentorias[i];
-    var nombreMentor = obtenerNombreMentor(mentoria.mentorId);
-    var egresado = buscarPorId("egresados", mentoria.egresadoId);
-    var nombreEgresado = egresado === null ? "Sin datos" : egresado.nombreCompleto;
+  for (let i = 0; i < mentorias.length; i++) {
+    let mentoria = mentorias[i];
+    let nombreMentor = obtenerNombreMentor(mentoria.mentorId);
+    let egresado = buscarPorId("egresados", mentoria.egresadoId);
+    let nombreEgresado = egresado === null ? "Sin datos" : egresado.nombreCompleto;
 
-    var fila = document.createElement("tr");
+    let fila = document.createElement("tr");
     fila.innerHTML =
       "<td>" + nombreMentor + "</td>" +
       "<td>" + nombreEgresado + "</td>" +
@@ -163,12 +149,9 @@ function renderizarTablaMentorias() {
     cuerpoTabla.appendChild(fila);
   }
 
-  // Las celdas de acciones se crearon recién, hay que aplicarles otra
-  // vez la visibilidad según el rol activo.
   mostrarSegunRol(sesion.rol);
 }
 
-// ---------- Solicitar mentoría (Egresado, RF-19) ----------
 if (formSolicitar) {
   limpiarErrorAlEscribir(formSolicitar);
 
@@ -176,7 +159,7 @@ if (formSolicitar) {
     evento.preventDefault();
     limpiarErroresFormulario(formSolicitar);
 
-    var formularioValido = true;
+    let formularioValido = true;
 
     if (esVacio(selectOportunidad.value)) {
       mostrarError(selectOportunidad, "Seleccioná un mentor.");
@@ -192,7 +175,7 @@ if (formSolicitar) {
       return;
     }
 
-    var mentorias = obtenerDatos("mentorias");
+    let mentorias = obtenerDatos("mentorias");
     mentorias.push({
       id: generarId("men"),
       mentorId: selectOportunidad.value,
@@ -212,7 +195,6 @@ if (formSolicitar) {
   });
 }
 
-// ---------- Asignar mentorías (Bienestar Estudiantil, RF-20 a RF-22) ----------
 if (formAsignar) {
   limpiarErrorAlEscribir(formAsignar);
 
@@ -220,7 +202,7 @@ if (formAsignar) {
     evento.preventDefault();
     limpiarErroresFormulario(formAsignar);
 
-    var formularioValido = true;
+    let formularioValido = true;
 
     if (esVacio(selectMentorAsignar.value)) {
       mostrarError(selectMentorAsignar, "Seleccioná un mentor.");
@@ -241,10 +223,10 @@ if (formAsignar) {
       return;
     }
 
-    var mentorias = obtenerDatos("mentorias");
+    let mentorias = obtenerDatos("mentorias");
 
     if (idEnEdicion === null) {
-      // Modo agregar: se asigna una mentoría nueva
+      
       mentorias.push({
         id: generarId("men"),
         mentorId: selectMentorAsignar.value,
@@ -259,8 +241,8 @@ if (formAsignar) {
       guardarDatos("mentorias", mentorias);
       mostrarMensaje("asignacion-feedback", "Mentoría asignada correctamente.", "success");
     } else {
-      // Modo edición: se actualiza la mentoría existente
-      for (var i = 0; i < mentorias.length; i++) {
+      
+      for (let i = 0; i < mentorias.length; i++) {
         if (mentorias[i].id === idEnEdicion) {
           mentorias[i].mentorId = selectMentorAsignar.value;
           mentorias[i].egresadoId = selectEgresadoAsignar.value;
@@ -284,7 +266,6 @@ if (formAsignar) {
   });
 }
 
-// Vuelve el formulario de asignación al modo "nueva mentoría"
 function volverAModoAgregar() {
   idEnEdicion = null;
   if (btnGuardarAsignacion) {
@@ -292,14 +273,13 @@ function volverAModoAgregar() {
   }
 }
 
-// ---------- Editar / eliminar mentorías desde la tabla ----------
 if (cuerpoTabla) {
   cuerpoTabla.addEventListener("click", function (evento) {
-    var boton = evento.target;
+    let boton = evento.target;
 
     if (boton.classList.contains("action-edit")) {
-      var id = boton.getAttribute("data-id");
-      var mentoria = buscarPorId("mentorias", id);
+      let id = boton.getAttribute("data-id");
+      let mentoria = buscarPorId("mentorias", id);
 
       if (mentoria === null) {
         return;
@@ -319,8 +299,8 @@ if (cuerpoTabla) {
     }
 
     if (boton.classList.contains("action-delete")) {
-      var idEliminar = boton.getAttribute("data-id");
-      var confirmacion = confirm("¿Seguro que querés eliminar esta mentoría?");
+      let idEliminar = boton.getAttribute("data-id");
+      let confirmacion = confirm("¿Seguro que querés eliminar esta mentoría?");
 
       if (confirmacion) {
         eliminarPorId("mentorias", idEliminar);
@@ -334,7 +314,6 @@ if (cuerpoTabla) {
   });
 }
 
-// ---------- Carga inicial ----------
 renderizarMentores();
 cargarOpcionesMentores();
 cargarOpcionesEgresados();

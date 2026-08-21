@@ -1,34 +1,26 @@
-// oportunidades.js
-// Lógica propia de la página "Oportunidades Laborales": publicar, buscar,
-// editar y eliminar oportunidades usando Local Storage (RF-23, RF-24, RF-25).
-
-var sesion = protegerPagina("../Inicio de Sesión/pddw-2-inicio-sesion.html");
+let sesion = protegerPagina("../Inicio de Sesión/pddw-2-inicio-sesion.html");
 
 document.getElementById("header-nombre").textContent = sesion.nombreCompleto;
-var etiquetasRol = { registro: "Registro", bienestar: "Bienestar Estudiantil", egresado: "Egresado" };
+let etiquetasRol = { registro: "Registro", bienestar: "Bienestar Estudiantil", egresado: "Egresado" };
 document.getElementById("header-rol").textContent = etiquetasRol[sesion.rol];
-var iniciales = sesion.nombreCompleto.split(" ").map(function (p) { return p.charAt(0); }).slice(0, 2).join("").toUpperCase();
+let iniciales = sesion.nombreCompleto.split(" ").map(function (p) { return p.charAt(0); }).slice(0, 2).join("").toUpperCase();
 document.getElementById("header-avatar").textContent = iniciales;
 
-var URL_SALIR = "../Pública informativa/Frontend/index.html";
+let URL_SALIR = "../Pública informativa/index.html";
 
-var btnCerrarSesion = document.getElementById("btn-cerrar-sesion");
-var formOportunidad = document.getElementById("form-oportunidad");
-var btnGuardarOportunidad = document.getElementById("btn-guardar-oportunidad");
-var contenedorOportunidades = document.getElementById("catalogo-oportunidades");
-var formBuscar = document.getElementById("form-buscar-oportunidades");
+let btnCerrarSesion = document.getElementById("btn-cerrar-sesion");
+let formOportunidad = document.getElementById("form-oportunidad");
+let btnGuardarOportunidad = document.getElementById("btn-guardar-oportunidad");
+let contenedorOportunidades = document.getElementById("catalogo-oportunidades");
+let formBuscar = document.getElementById("form-buscar-oportunidades");
 
-// Guarda el id de la oportunidad que se está editando. Si es null, el
-// formulario está en modo "publicar nueva oportunidad".
-var idEnEdicion = null;
+let idEnEdicion = null;
 
-// ---------- Cerrar sesión ----------
 btnCerrarSesion.addEventListener("click", function () {
   cerrarSesion();
   window.location.href = URL_SALIR;
 });
 
-// ---------- Devuelve la clase del badge según el estado ----------
 function obtenerClaseEstado(estado) {
   if (estado === "Publicada") {
     return "status-badge--publicada";
@@ -42,7 +34,6 @@ function obtenerClaseEstado(estado) {
   return "";
 }
 
-// ---------- Devuelve el enlace de contacto (correo o URL) ----------
 function obtenerHrefContacto(contacto) {
   if (contacto.indexOf("@") !== -1) {
     return "mailto:" + contacto;
@@ -50,8 +41,6 @@ function obtenerHrefContacto(contacto) {
   return contacto;
 }
 
-// ---------- Renderizar el catálogo de tarjetas ----------
-// Si no se le pasa una lista, muestra todas las oportunidades guardadas.
 function renderizarOportunidades(lista) {
   if (lista === undefined) {
     lista = obtenerDatos("oportunidades");
@@ -64,15 +53,15 @@ function renderizarOportunidades(lista) {
     return;
   }
 
-  for (var i = 0; i < lista.length; i++) {
-    var oportunidad = lista[i];
-    var claseBadge = obtenerClaseEstado(oportunidad.estado);
-    var hrefContacto = obtenerHrefContacto(oportunidad.contacto);
+  for (let i = 0; i < lista.length; i++) {
+    let oportunidad = lista[i];
+    let claseBadge = obtenerClaseEstado(oportunidad.estado);
+    let hrefContacto = obtenerHrefContacto(oportunidad.contacto);
 
-    var tarjeta = document.createElement("article");
+    let tarjeta = document.createElement("article");
     tarjeta.className = "simple-card";
     tarjeta.innerHTML =
-      '<span class="simple-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span>' +
+      '<span class="simple-card-icon" aria-hidden="true"><span class="material-symbols-outlined" aria-hidden="true">work</span></span>' +
       '<span class="status-badge ' + claseBadge + '">' + oportunidad.estado + "</span>" +
       "<h3>" + oportunidad.puesto + "</h3>" +
       "<p><strong>Empresa:</strong> " + oportunidad.empresa + "</p>" +
@@ -89,21 +78,17 @@ function renderizarOportunidades(lista) {
     contenedorOportunidades.appendChild(tarjeta);
   }
 
-  // Los botones Editar/Eliminar se crearon recién, hay que aplicarles
-  // otra vez la visibilidad según el rol activo.
   mostrarSegunRol(sesion.rol);
 }
 
-// ---------- Volver al modo "publicar nueva oportunidad" ----------
 function volverAModoAgregar() {
   idEnEdicion = null;
   formOportunidad.reset();
   btnGuardarOportunidad.textContent = "Publicar oportunidad";
 }
 
-// ---------- Selecciona en un <select> la opción cuyo texto coincide ----------
 function seleccionarPorTexto(select, texto) {
-  for (var i = 0; i < select.options.length; i++) {
+  for (let i = 0; i < select.options.length; i++) {
     if (select.options[i].text === texto) {
       select.selectedIndex = i;
       return;
@@ -112,24 +97,23 @@ function seleccionarPorTexto(select, texto) {
   select.selectedIndex = 0;
 }
 
-// ---------- Publicar / editar oportunidad ----------
 limpiarErrorAlEscribir(formOportunidad);
 
 formOportunidad.addEventListener("submit", function (evento) {
   evento.preventDefault();
   limpiarErroresFormulario(formOportunidad);
 
-  var campoEmpresa = document.getElementById("empresa");
-  var campoPuesto = document.getElementById("puesto");
-  var campoDescripcion = document.getElementById("descripcion");
-  var campoArea = document.getElementById("area-profesional");
-  var campoModalidad = document.getElementById("modalidad");
-  var campoUbicacion = document.getElementById("ubicacion");
-  var campoFechaPublicacion = document.getElementById("fecha-publicacion");
-  var campoFechaVencimiento = document.getElementById("fecha-vencimiento");
-  var campoContacto = document.getElementById("contacto");
-  var campoEstado = document.getElementById("estado-oportunidad");
-  var formularioValido = true;
+  let campoEmpresa = document.getElementById("empresa");
+  let campoPuesto = document.getElementById("puesto");
+  let campoDescripcion = document.getElementById("descripcion");
+  let campoArea = document.getElementById("area-profesional");
+  let campoModalidad = document.getElementById("modalidad");
+  let campoUbicacion = document.getElementById("ubicacion");
+  let campoFechaPublicacion = document.getElementById("fecha-publicacion");
+  let campoFechaVencimiento = document.getElementById("fecha-vencimiento");
+  let campoContacto = document.getElementById("contacto");
+  let campoEstado = document.getElementById("estado-oportunidad");
+  let formularioValido = true;
 
   if (esVacio(campoEmpresa.value)) {
     mostrarError(campoEmpresa, "Ingresá el nombre de la empresa.");
@@ -188,14 +172,14 @@ formOportunidad.addEventListener("submit", function (evento) {
     return;
   }
 
-  var areaTexto = campoArea.options[campoArea.selectedIndex].text;
-  var modalidadTexto = campoModalidad.options[campoModalidad.selectedIndex].text;
-  var estadoTexto = campoEstado.options[campoEstado.selectedIndex].text;
+  let areaTexto = campoArea.options[campoArea.selectedIndex].text;
+  let modalidadTexto = campoModalidad.options[campoModalidad.selectedIndex].text;
+  let estadoTexto = campoEstado.options[campoEstado.selectedIndex].text;
 
-  var oportunidades = obtenerDatos("oportunidades");
+  let oportunidades = obtenerDatos("oportunidades");
 
   if (idEnEdicion === null) {
-    // Modo agregar: creamos una oportunidad nueva.
+    
     oportunidades.push({
       id: generarId("op"),
       empresa: campoEmpresa.value.trim(),
@@ -214,8 +198,8 @@ formOportunidad.addEventListener("submit", function (evento) {
     formOportunidad.reset();
     mostrarMensaje("oportunidad-feedback", "Oportunidad publicada correctamente.", "success");
   } else {
-    // Modo edición: actualizamos la oportunidad existente.
-    for (var i = 0; i < oportunidades.length; i++) {
+    
+    for (let i = 0; i < oportunidades.length; i++) {
       if (oportunidades[i].id === idEnEdicion) {
         oportunidades[i].empresa = campoEmpresa.value.trim();
         oportunidades[i].puesto = campoPuesto.value.trim();
@@ -236,13 +220,12 @@ formOportunidad.addEventListener("submit", function (evento) {
   }
 });
 
-// ---------- Editar / eliminar (clic en botones de las tarjetas) ----------
 contenedorOportunidades.addEventListener("click", function (evento) {
-  var boton = evento.target;
+  let boton = evento.target;
 
   if (boton.classList.contains("action-edit")) {
-    var id = boton.getAttribute("data-id");
-    var oportunidad = buscarPorId("oportunidades", id);
+    let id = boton.getAttribute("data-id");
+    let oportunidad = buscarPorId("oportunidades", id);
 
     if (oportunidad === null) {
       return;
@@ -266,14 +249,13 @@ contenedorOportunidades.addEventListener("click", function (evento) {
   }
 
   if (boton.classList.contains("action-delete")) {
-    var idEliminar = boton.getAttribute("data-id");
-    var confirmacion = confirm("¿Seguro que querés eliminar esta oportunidad?");
+    let idEliminar = boton.getAttribute("data-id");
+    let confirmacion = confirm("¿Seguro que querés eliminar esta oportunidad?");
 
     if (confirmacion) {
       eliminarPorId("oportunidades", idEliminar);
       renderizarOportunidades();
 
-      // Si se elimina la oportunidad que se estaba editando, volvemos al modo agregar.
       if (idEnEdicion === idEliminar) {
         volverAModoAgregar();
       }
@@ -281,13 +263,11 @@ contenedorOportunidades.addEventListener("click", function (evento) {
   }
 });
 
-// ---------- Buscar oportunidades (RF-24) ----------
 formBuscar.addEventListener("submit", function (evento) {
   evento.preventDefault();
   buscarOportunidades();
 });
 
-// Cuando se limpian los filtros, volvemos a mostrar todas las oportunidades.
 formBuscar.addEventListener("reset", function () {
   setTimeout(function () {
     renderizarOportunidades();
@@ -295,28 +275,28 @@ formBuscar.addEventListener("reset", function () {
 });
 
 function buscarOportunidades() {
-  var campoEmpresa = document.getElementById("buscar-empresa").value.trim().toLowerCase();
+  let campoEmpresa = document.getElementById("buscar-empresa").value.trim().toLowerCase();
 
-  var selectArea = document.getElementById("buscar-area");
-  var campoArea = "";
+  let selectArea = document.getElementById("buscar-area");
+  let campoArea = "";
   if (selectArea.value !== "") {
     campoArea = selectArea.options[selectArea.selectedIndex].text.toLowerCase();
   }
 
-  var selectModalidad = document.getElementById("buscar-modalidad");
-  var campoModalidad = "";
+  let selectModalidad = document.getElementById("buscar-modalidad");
+  let campoModalidad = "";
   if (selectModalidad.value !== "") {
     campoModalidad = selectModalidad.options[selectModalidad.selectedIndex].text.toLowerCase();
   }
 
-  var campoUbicacion = document.getElementById("buscar-ubicacion").value.trim().toLowerCase();
+  let campoUbicacion = document.getElementById("buscar-ubicacion").value.trim().toLowerCase();
 
-  var oportunidades = obtenerDatos("oportunidades");
-  var resultado = [];
+  let oportunidades = obtenerDatos("oportunidades");
+  let resultado = [];
 
-  for (var i = 0; i < oportunidades.length; i++) {
-    var oportunidad = oportunidades[i];
-    var coincide = true;
+  for (let i = 0; i < oportunidades.length; i++) {
+    let oportunidad = oportunidades[i];
+    let coincide = true;
 
     if (campoEmpresa !== "" && oportunidad.empresa.toLowerCase().indexOf(campoEmpresa) === -1) {
       coincide = false;
@@ -339,5 +319,4 @@ function buscarOportunidades() {
   renderizarOportunidades(resultado);
 }
 
-// ---------- Carga inicial ----------
 renderizarOportunidades();

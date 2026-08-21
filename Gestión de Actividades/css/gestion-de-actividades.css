@@ -43,13 +43,3 @@
   transform: translateY(-4px);
   box-shadow: var(--shadow-soft);
 }
-
-/* Subtítulo de sección junto al h2 */
-.section-subtitle {
-  display: inline-block;
-  margin-left: 0.6rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--gray-text);
-  vertical-align: middle;
-}

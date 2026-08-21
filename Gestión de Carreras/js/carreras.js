@@ -1,60 +1,50 @@
-// carreras.js
-// Lógica propia de la página "Gestión de Carreras" (RF-05): listar,
-// crear, editar y eliminar carreras académicas usando Local Storage.
-
-var sesion = protegerPagina("../Inicio de Sesión/pddw-2-inicio-sesion.html");
+let sesion = protegerPagina("../Inicio de Sesión/pddw-2-inicio-sesion.html");
 
 document.getElementById("header-nombre").textContent = sesion.nombreCompleto;
-var etiquetasRol = { registro: "Registro", bienestar: "Bienestar Estudiantil", egresado: "Egresado" };
+let etiquetasRol = { registro: "Registro", bienestar: "Bienestar Estudiantil", egresado: "Egresado" };
 document.getElementById("header-rol").textContent = etiquetasRol[sesion.rol];
-var iniciales = sesion.nombreCompleto.split(" ").map(function (p) { return p.charAt(0); }).slice(0, 2).join("").toUpperCase();
+let iniciales = sesion.nombreCompleto.split(" ").map(function (p) { return p.charAt(0); }).slice(0, 2).join("").toUpperCase();
 document.getElementById("header-avatar").textContent = iniciales;
 
-var URL_SALIR = "../Pública informativa/Frontend/index.html";
+let URL_SALIR = "../Pública informativa/index.html";
 
-var btnCerrarSesion = document.getElementById("btn-cerrar-sesion");
-var formCarrera = document.getElementById("form-carrera");
-var selectEscuela = document.getElementById("escuela-carrera");
-var cuerpoTabla = document.getElementById("tabla-carreras");
-var tituloForm = document.getElementById("titulo-form-carrera");
-var btnGuardar = document.getElementById("btn-guardar-carrera");
+let btnCerrarSesion = document.getElementById("btn-cerrar-sesion");
+let formCarrera = document.getElementById("form-carrera");
+let selectEscuela = document.getElementById("escuela-carrera");
+let cuerpoTabla = document.getElementById("tabla-carreras");
+let tituloForm = document.getElementById("titulo-form-carrera");
+let btnGuardar = document.getElementById("btn-guardar-carrera");
 
-// Guarda el id de la carrera que se está editando. Si es null, el
-// formulario está en modo "agregar nueva carrera".
-var idEnEdicion = null;
+let idEnEdicion = null;
 
-// ---------- Cerrar sesión ----------
 btnCerrarSesion.addEventListener("click", function () {
   cerrarSesion();
   window.location.href = URL_SALIR;
 });
 
-// ---------- Poblar el select de escuelas ----------
 function cargarOpcionesEscuela() {
-  var escuelas = obtenerDatos("escuelas");
+  let escuelas = obtenerDatos("escuelas");
 
-  // Quitamos las opciones viejas, dejando solo el placeholder.
   selectEscuela.innerHTML = '<option value="">Selecciona una escuela</option>';
 
-  for (var i = 0; i < escuelas.length; i++) {
-    var opcion = document.createElement("option");
+  for (let i = 0; i < escuelas.length; i++) {
+    let opcion = document.createElement("option");
     opcion.value = escuelas[i].id;
     opcion.textContent = escuelas[i].nombre;
     selectEscuela.appendChild(opcion);
   }
 }
 
-// ---------- Renderizar la tabla de carreras ----------
 function renderizarTabla() {
-  var carreras = obtenerDatos("carreras");
+  let carreras = obtenerDatos("carreras");
   cuerpoTabla.innerHTML = "";
 
-  for (var i = 0; i < carreras.length; i++) {
-    var carrera = carreras[i];
-    var escuela = buscarPorId("escuelas", carrera.escuelaId);
-    var nombreEscuela = escuela === null ? "Sin escuela" : escuela.nombre;
+  for (let i = 0; i < carreras.length; i++) {
+    let carrera = carreras[i];
+    let escuela = buscarPorId("escuelas", carrera.escuelaId);
+    let nombreEscuela = escuela === null ? "Sin escuela" : escuela.nombre;
 
-    var fila = document.createElement("tr");
+    let fila = document.createElement("tr");
     fila.innerHTML =
       "<td>" + carrera.nombre + "</td>" +
       "<td>" + nombreEscuela + "</td>" +
@@ -69,7 +59,6 @@ function renderizarTabla() {
   }
 }
 
-// ---------- Volver al modo "agregar" ----------
 function volverAModoAgregar() {
   idEnEdicion = null;
   formCarrera.reset();
@@ -77,18 +66,17 @@ function volverAModoAgregar() {
   btnGuardar.textContent = "Guardar carrera";
 }
 
-// ---------- Agregar / editar carrera ----------
 limpiarErrorAlEscribir(formCarrera);
 
 formCarrera.addEventListener("submit", function (evento) {
   evento.preventDefault();
   limpiarErroresFormulario(formCarrera);
 
-  var campoNombre = document.getElementById("nombre-carrera");
-  var campoEscuela = document.getElementById("escuela-carrera");
-  var campoCodigo = document.getElementById("codigo-carrera");
-  var campoDuracion = document.getElementById("duracion-carrera");
-  var formularioValido = true;
+  let campoNombre = document.getElementById("nombre-carrera");
+  let campoEscuela = document.getElementById("escuela-carrera");
+  let campoCodigo = document.getElementById("codigo-carrera");
+  let campoDuracion = document.getElementById("duracion-carrera");
+  let formularioValido = true;
 
   if (esVacio(campoNombre.value)) {
     mostrarError(campoNombre, "Ingresá el nombre de la carrera.");
@@ -114,10 +102,10 @@ formCarrera.addEventListener("submit", function (evento) {
     return;
   }
 
-  var carreras = obtenerDatos("carreras");
+  let carreras = obtenerDatos("carreras");
 
   if (idEnEdicion === null) {
-    // Modo agregar: creamos una carrera nueva.
+    
     carreras.push({
       id: generarId("car"),
       nombre: campoNombre.value.trim(),
@@ -130,8 +118,8 @@ formCarrera.addEventListener("submit", function (evento) {
     formCarrera.reset();
     mostrarMensaje("carrera-feedback", "Carrera agregada correctamente.", "success");
   } else {
-    // Modo edición: actualizamos la carrera existente.
-    for (var i = 0; i < carreras.length; i++) {
+    
+    for (let i = 0; i < carreras.length; i++) {
       if (carreras[i].id === idEnEdicion) {
         carreras[i].nombre = campoNombre.value.trim();
         carreras[i].escuelaId = campoEscuela.value;
@@ -146,13 +134,12 @@ formCarrera.addEventListener("submit", function (evento) {
   }
 });
 
-// ---------- Editar / eliminar (clic en botones de la tabla) ----------
 cuerpoTabla.addEventListener("click", function (evento) {
-  var boton = evento.target;
+  let boton = evento.target;
 
   if (boton.classList.contains("action-edit")) {
-    var id = boton.getAttribute("data-id");
-    var carrera = buscarPorId("carreras", id);
+    let id = boton.getAttribute("data-id");
+    let carrera = buscarPorId("carreras", id);
 
     if (carrera === null) {
       return;
@@ -170,14 +157,13 @@ cuerpoTabla.addEventListener("click", function (evento) {
   }
 
   if (boton.classList.contains("action-delete")) {
-    var idEliminar = boton.getAttribute("data-id");
-    var confirmacion = confirm("¿Seguro que querés eliminar esta carrera?");
+    let idEliminar = boton.getAttribute("data-id");
+    let confirmacion = confirm("¿Seguro que querés eliminar esta carrera?");
 
     if (confirmacion) {
       eliminarPorId("carreras", idEliminar);
       renderizarTabla();
 
-      // Si se elimina la carrera que se estaba editando, volvemos al modo agregar.
       if (idEnEdicion === idEliminar) {
         volverAModoAgregar();
       }
@@ -185,6 +171,5 @@ cuerpoTabla.addEventListener("click", function (evento) {
   }
 });
 
-// ---------- Carga inicial ----------
 cargarOpcionesEscuela();
 renderizarTabla();
